@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import AppCard from '../components/AppCard.astro';
+import { apps, categories, appsByCategory } from '../data/apps';
+
+const liveCount = apps.filter((a) => a.status === 'live' || a.status === 'beta').length;
+const siteCount = apps.reduce((n, a) => n + (a.sites?.length ?? 0), 0);
+---
+<Base>
+  <section class="hero">
+    <span class="eyebrow">🦆 Phòng lab sản phẩm số</span>
+    <h1>Nơi ươm <em>những ý tưởng</em> thành app thật</h1>
+    <p class="lead">
+      Golden Duck Lab xây dựng các ứng dụng về tài chính, học tập và du lịch.
+      Mỗi app đi kèm các website vệ tinh, tất cả được tập hợp tại đây.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>{apps.length}</b><span>App trong lab</span></div>
+      <div class="stat"><b>{liveCount}</b><span>Đang chạy / beta</span></div>
+      <div class="stat"><b>{categories.length}</b><span>Lĩnh vực</span></div>
+      {siteCount > 0 && <div class="stat"><b>{siteCount}</b><span>Website vệ tinh</span></div>}
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Lọc theo lĩnh vực">
+        <button class="chip" data-filter="all" aria-pressed="true">Tất cả</button>
+        {categories.map((c) => (
+          <button class="chip" data-filter={c.id} aria-pressed="false">{c.icon} {c.name}</button>
+        ))}
+      </div>
+      <input class="search" type="search" placeholder="Tìm app…" aria-label="Tìm app" />
+    </div>
+
+    {categories.map((c) => (
+      <section class="category" id={c.id} data-section={c.id}>
+        <div class="category-head">
+          <h2>{c.icon} {c.name}</h2>
+          <p>{c.tagline}</p>
+        </div>
+        <div class="grid">
+          {appsByCategory(c.id).map((app) => <AppCard app={app} />)}
+        </div>
+      </section>
+    ))}
+    <p class="empty" id="empty">Không tìm thấy app phù hợp.</p>
+  </section>
+</Base>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const search = document.querySelector<HTMLInputElement>('.search')!;
+  const sections = document.querySelectorAll<HTMLElement>('[data-section]');
+  const empty = document.getElementById('empty')!;
+  let active = 'all';
+
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    sections.forEach((sec) => {
+      const inCat = active === 'all' || sec.dataset.section === active;
+      let visibleInSec = 0;
+      sec.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+        const ok = inCat && (!q || (card.dataset.search ?? '').includes(q));
+        card.hidden = !ok;
+        if (ok) visibleInSec++;
+      });
+      sec.hidden = visibleInSec === 0;
+      shown += visibleInSec;
+    });
+    empty.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      active = chip.dataset.filter ?? 'all';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      apply();
+    }),
+  );
+  search.addEventListener('input', apply);
+</script>

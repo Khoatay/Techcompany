@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import { categories } from '../data/apps';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Golden Duck Lab',
+  description = 'Phòng lab xây dựng các app về tài chính, học tập và du lịch.',
+} = Astro.props;
+const fullTitle = title === 'Golden Duck Lab' ? title : `${title} · Golden Duck Lab`;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" />
+          Golden Duck Lab
+        </a>
+        <nav class="nav" aria-label="Danh mục">
+          {categories.map((c) => (
+            <a class="hide-sm" href={`/#${c.id}`}>{c.name}</a>
+          ))}
+          <a href="/#apps">Tất cả app</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <span>© {new Date().getFullYear()} Golden Duck Lab</span>
+        <span>Thử nghiệm · Xây dựng · Phát hành</span>
+      </div>
+    </footer>
+  </body>
+</html>
