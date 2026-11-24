@@ -1,13 +1,5 @@
 {
-  "order": 41,
-  "name": "Bàn lễ tân homestay",
-  "summary": "Theo dõi lịch phòng, khách đến và việc dọn phòng trong cùng một bảng.",
-  "detail": "Lễ tân có thể xem phòng nào sắp trả, còn đội dọn phòng có thể đánh dấu khi phòng sẵn sàng.",
-  "image": {
-    "file": "le-tan-homestay.svg",
-    "alt": "Minh họa lịch phòng dạng lưới với các dải đặt phòng và bảng việc trong ngày.",
-    "type": "illustration"
-  },
-  "group": "daily",
-  "featured": true
+  "order": 14,
+  "group": "travel",
+  "copy": "le-tan-homestay"
 }

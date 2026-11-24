@@ -11,8 +11,8 @@ const groups = Object.entries(t.lab.groups).map(([id, label]) => ({
 })).filter(({ demos }) => demos.length > 0);
 ---
 <section id="demo" aria-labelledby="demo-title" data-demo-shelf>
-  <div class="section-heading demo-heading">
-    <div><h2 id="demo-title">{t.lab.demos}</h2><p>{t.lab.demoIntro}</p></div>
+  <div class="section-heading">
+    <h2 id="demo-title">{t.lab.demos}</h2>
   </div>
   <div class="demo-filters" role="group" aria-label={t.lab.filterLabel} hidden>
     <button type="button" data-filter="all" data-count={t.lab.demoCount(demos.length)} aria-controls="demo-results" aria-pressed="true">{t.lab.allGroups}</button>

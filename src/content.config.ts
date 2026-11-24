@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { vi } from './i18n/vi';
 
 const text = z.string().trim().min(1);
 const card = z.object({ name: text, summary: text, order: z.number().int().positive() });
@@ -57,12 +58,14 @@ const ideas = defineCollection({
 
 const demos = defineCollection({
   loader: glob({ base: './src/data/demos/vi', pattern: '*.json' }),
-  schema: card.extend({
+  schema: z.object({
     ...links,
-    image,
-    detail: text,
-    group: z.enum(['photo', 'mmo', 'learning', 'daily']),
-    featured: z.boolean().default(false),
+    order: card.shape.order,
+    group: z.custom<keyof typeof vi.lab.groups>((key) => typeof key === 'string' && Object.hasOwn(vi.lab.groups, key)),
+    copy: z.custom<keyof typeof vi.lab.demoCards>((key) => typeof key === 'string' && Object.hasOwn(vi.lab.demoCards, key)),
+  }).transform(({ copy, ...demo }) => {
+    const { name, summary, detail, alt } = vi.lab.demoCards[copy];
+    return { ...demo, name, summary, detail, image: { file: `${copy}.webp`, alt, type: 'illustration' as const } };
   }),
 });
 

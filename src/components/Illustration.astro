@@ -2,11 +2,10 @@
 import { Image } from 'astro:assets';
 import { illustration } from '../data/catalog';
 import { vi as t } from '../i18n/vi';
-import { photoAlt } from '../i18n/photo-alt';
-interface Props { image: { file: string; type: keyof typeof t.imageTypes }; narrow?: boolean }
+interface Props { image: { file: string; alt: string; type: keyof typeof t.imageTypes }; narrow?: boolean }
 const { image, narrow = false } = Astro.props;
 const asset = illustration(image.file);
-const alt = photoAlt[image.file];
+const alt = t.productPhotoAlt[image.file] ?? image.alt;
 const sizes = narrow
   ? '(min-width: 56rem) 53rem, (min-width: 35rem) calc(100vw - 3rem), calc(100vw - 2rem)'
   : '(min-width: 77rem) 42rem, (min-width: 48rem) 56vw, (min-width: 35rem) calc(100vw - 3rem), calc(100vw - 2rem)';

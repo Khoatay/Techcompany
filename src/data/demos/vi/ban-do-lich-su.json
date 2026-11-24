@@ -1,12 +1,5 @@
 {
-  "order": 33,
+  "order": 6,
   "group": "learning",
-  "name": "Bản đồ Sử Việt",
-  "summary": "Khám phá sự kiện trên bản đồ, dòng thời gian và thẻ nhân vật.",
-  "detail": "Học sinh chọn một mốc, mở sơ đồ trận đánh minh họa và đọc thẻ nhân vật liên quan như một bài ôn ngắn.",
-  "image": {
-    "file": "ban-do-lich-su.svg",
-    "alt": "Tay học sinh chạm vào ảnh trống đồng Đông Sơn trên máy tính bảng trong bảo tàng.",
-    "type": "illustration"
-  }
+  "copy": "ban-do-lich-su"
 }

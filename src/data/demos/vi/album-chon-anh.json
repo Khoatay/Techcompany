@@ -1,12 +1,5 @@
 {
-  "order": 13,
+  "order": 4,
   "group": "photo",
-  "name": "Album duyệt ảnh cho khách",
-  "summary": "Cho khách đánh dấu ảnh muốn chỉnh ngay trong album bàn giao.",
-  "detail": "Studio mở album đã chọn để biết ảnh nào cần chỉnh và xem ghi chú ứng với từng ảnh.",
-  "image": {
-    "file": "album-chon-anh.svg",
-    "alt": "Album dạng tờ ảnh với dấu chọn và ngăn chứa các tấm đã chọn.",
-    "type": "illustration"
-  }
+  "copy": "album-chon-anh"
 }

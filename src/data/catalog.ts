@@ -9,7 +9,7 @@ export const publishedProducts = async () =>
 const photos = import.meta.glob<ImageMetadata>('../assets/photos/*.webp', { eager: true, import: 'default' });
 
 export function illustration(file: string) {
-  const name = file.replace(/\.svg$/, '');
+  const name = file.replace(/\.(svg|webp)$/, '');
   const asset = photos[`../assets/photos/${name}.webp`];
   if (!asset) throw new Error(`Missing illustration photo: ${file}`);
   return asset;

@@ -163,6 +163,7 @@ h3 { font-size: clamp(1.14rem, 2.1vw, 1.55rem); }
 .app-title { margin-block: .32rem .23rem; font-size: clamp(1.05rem, 1.5vw, 1.27rem); line-height: 1.19; }
 .app-info p { font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
 .app-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; }
+.app-actions > :only-child { grid-column: 1 / -1; }
 .app-action {
   display: grid;
   place-items: center;
@@ -203,11 +204,15 @@ h3 { font-size: clamp(1.14rem, 2.1vw, 1.55rem); }
 .page-intro h1 { font-size: clamp(2.5rem, 6.8vw, 5.4rem); }
 .page-intro .back-link { margin-top: -.35rem; }
 .demo-section { margin-top: clamp(2.8rem, 6vw, 5rem); padding-top: clamp(1.5rem, 4vw, 2.6rem); border-top: 1px solid var(--line); }
-.demo-heading p { margin-top: .5rem; }
+[data-theme='tax'] { --group-ink: #584219; --group-pale: #ffedbb; }
+[data-theme='law'] { --group-ink: #334b6d; --group-pale: #e1edf9; }
 [data-theme='photo'] { --group-ink: #703926; --group-pale: #fbe1d2; }
-[data-theme='mmo'] { --group-ink: #184d44; --group-pale: #d7efe2; }
 [data-theme='learning'] { --group-ink: #4f3975; --group-pale: #ece3ff; }
-[data-theme='daily'] { --group-ink: #61461a; --group-pale: #f8e9c8; }
+[data-theme='selling'] { --group-ink: #184d44; --group-pale: #d7efe2; }
+[data-theme='budget'] { --group-ink: #4b4d23; --group-pale: #edf0cf; }
+[data-theme='health'] { --group-ink: #743749; --group-pale: #f9e0e8; }
+[data-theme='home'] { --group-ink: #69452b; --group-pale: #f4e5d4; }
+[data-theme='travel'] { --group-ink: #24526a; --group-pale: #d8eef4; }
 .demo-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.6rem; }
 .demo-filters button {
   min-height: 44px;
@@ -224,6 +229,8 @@ h3 { font-size: clamp(1.14rem, 2.1vw, 1.55rem); }
 .demo-filters button[aria-pressed='true'] { background: var(--gold); border-color: #795019; }
 .demo-filter-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .demo-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.8rem, 4vw, 3rem); }
+.demo-group .app-tile { aspect-ratio: auto; grid-template-rows: auto 1fr auto; }
+.demo-group .app-visual { aspect-ratio: 4 / 3; }
 
 .demo-group > h3 {
   display: inline-block;
@@ -242,7 +249,6 @@ h3 { font-size: clamp(1.14rem, 2.1vw, 1.55rem); }
   --tile-surface: #fff9edee;
   --tile-border: #ffffff96;
 }
-.showcase .demo-heading p { color: #ebdbc1; }
 .showcase .demo-filters button:not([aria-pressed='true']) {
   color: #fff6da;
   background: #453321;
@@ -316,6 +322,10 @@ h3 { font-size: clamp(1.14rem, 2.1vw, 1.55rem); }
   .detail-grid, .error-page { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; }
 }
 @media (min-width: 52rem) { .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 52rem) {
+  .demo-results { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
+  .demo-group .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 64rem) { .idea-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 69rem) { .app-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 

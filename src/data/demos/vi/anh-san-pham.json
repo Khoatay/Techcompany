@@ -1,13 +1,5 @@
 {
-  "order": 11,
+  "order": 3,
   "group": "photo",
-  "name": "Studio ảnh sản phẩm",
-  "summary": "Dựng ảnh sản phẩm từ một tấm chụp bằng điện thoại, phù hợp với shop có nhiều mẫu hàng.",
-  "detail": "Chủ shop tách nền, thử phông theo bộ sưu tập và xuất ảnh theo kích thước của gian hàng.",
-  "image": {
-    "file": "anh-san-pham.svg",
-    "alt": "Ảnh lọ gốm trên phông màu ấm, kèm ảnh gốc và bảng chọn nền.",
-    "type": "illustration"
-  },
-  "featured": true
+  "copy": "anh-san-pham"
 }
