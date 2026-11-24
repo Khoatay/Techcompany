@@ -5,7 +5,7 @@ import heroPhoto from '../assets/photos/hero.webp';
 import AppTile from '../components/AppTile.astro';
 import DemoShelf from '../components/DemoShelf.astro';
 import IdeaGrid from '../components/IdeaGrid.astro';
-import ServicesGrid from '../components/ServicesGrid.astro';
+import DonateShelf from '../components/DonateShelf.astro';
 import { publishedProducts } from '../data/catalog';
 import { vi as t } from '../i18n/vi';
 
@@ -46,13 +46,14 @@ const products = await publishedProducts();
     </div>
     <IdeaGrid />
   </section>
-  <section class="services-band" aria-labelledby="services-title">
+  <section class="donate-band" aria-labelledby="donate-title">
     <div class="container section">
       <div class="section-heading">
-        <h2 id="services-title">{t.services.title}</h2>
-        <a class="text-link" href="/dich-vu/">{t.viewServices}</a>
+        <h2 id="donate-title">{t.donate.title}</h2>
+        <a class="text-link" href="/nuoi-vit/">{t.donate.browse}</a>
       </div>
-      <ServicesGrid preview />
+      <p class="lead donate-intro">{t.donate.intro}</p>
+      <DonateShelf preview />
     </div>
   </section>
   <section class="container section about" aria-labelledby="about-title">

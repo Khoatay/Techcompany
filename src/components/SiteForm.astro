@@ -5,15 +5,11 @@ interface Props {
   kind: FormKind;
   title: string;
   subject?: string;
-  topics?: Record<string, string>;
 }
-const { kind, title, subject = '', topics = {} } = Astro.props;
+const { kind, title, subject = '' } = Astro.props;
 const f = t.forms;
 const labels: Record<string, string> = f.labels;
 const options: Record<string, readonly string[]> = f.options;
-const optionList = (name: string) => name === 'topic'
-  ? Object.entries(topics).map(([value, label]) => ({ value, label }))
-  : (options[name] ?? []).map((label) => ({ value: label, label }));
 const { zalo } = siteContact.channels;
 ---
 <form class="site-form" data-site-form data-title={subject ? `${title}: ${subject}` : title} hidden>
@@ -27,7 +23,7 @@ const { zalo } = siteContact.channels;
         {type === 'select' && (
           <select id={id} name={name} required={required}>
             <option value="">{f.choose}</option>
-            {optionList(name).map(({ value, label }) => <option value={value}>{label}</option>)}
+            {(options[name] ?? []).map((label) => <option value={label}>{label}</option>)}
           </select>
         )}
         {(type === 'text' || type === 'email') && <input id={id} name={name} type={type} maxlength="200" required={required} />}
@@ -49,11 +45,6 @@ const { zalo } = siteContact.channels;
   const copy = document.querySelector<HTMLElement>('[data-form-copy]');
   document.querySelectorAll<HTMLFormElement>('[data-site-form]').forEach((form) => {
     form.hidden = false;
-    const topic = new URLSearchParams(location.search).get('topic');
-    const topicField = form.elements.namedItem('topic');
-    if (topic && topicField instanceof HTMLSelectElement && [...topicField.options].some((o) => o.value === topic)) {
-      topicField.value = topic;
-    }
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const lines = [`[Golden Duck Lab] ${form.dataset.title}`];

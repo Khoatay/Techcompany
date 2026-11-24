@@ -21,7 +21,7 @@ Quy ước: **CHƯA CÓ** = đang chờ chủ dự án cung cấp. Không tự b
 | 1 | Trang chủ | Giới thiệu lab và các sản phẩm nổi bật |
 | 2 | Sản phẩm | Mỗi sản phẩm có trang riêng dạng case study (vấn đề gặp phải → giải pháp → kết quả), ảnh chụp màn hình, link demo hoặc link dùng thật |
 | 3 | Lab | Các ý tưởng sắp làm, gắn nhãn "Sắp ra mắt" |
-| 4 | Dịch vụ | Nhận thiết kế/làm app (web app, PWA, Telegram Mini App, tự động hóa bằng AI) và hướng dẫn 1-1 "làm app bằng AI từ ý tưởng đến sản phẩm thật". Chưa ghi giá, chỉ để nút "Liên hệ" |
+| 4 | Nuôi vịt (`/nuoi-vit/`) | Ủng hộ tự nguyện qua MoMo, mỗi mức gắn với thức ăn hoặc đồ chơi cho vịt. Đã bỏ phần Dịch vụ, không chào bán dịch vụ trên web |
 | 5 | Gửi vấn đề | Form để người xem gửi vấn đề trong công việc (các trường ở dưới) |
 
 Trường của form "Gửi vấn đề": ngành nghề; quy mô; việc lặp lại hằng ngày/tuần; hiện đang làm bằng gì; tốn bao nhiêu giờ mỗi tuần; sẵn sàng trả bao nhiêu nếu có công cụ giải quyết.

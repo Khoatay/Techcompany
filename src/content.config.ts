@@ -66,9 +66,4 @@ const demos = defineCollection({
   }),
 });
 
-const services = defineCollection({
-  loader: glob({ base: './src/data/services/vi', pattern: '*.json' }),
-  schema: card.extend({ items: z.array(text).optional() }),
-});
-
-export const collections = { products, ideas, demos, services };
+export const collections = { products, ideas, demos };

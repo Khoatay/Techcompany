@@ -2,10 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import SiteForm from '../../components/SiteForm.astro';
-import { catalog } from '../../data/catalog';
 import { siteContact } from '../../forms/config';
 import { vi as t } from '../../i18n/vi';
-const topics = Object.fromEntries((await catalog('services')).map(({ id, data }) => [id, data.name]));
 const { email, zalo, telegram } = siteContact.channels;
 const channels = [
   { label: t.forms.channelLabels.email, href: email && `mailto:${email}` },
@@ -16,7 +14,7 @@ const channels = [
 <Base title={t.contact} description={t.forms.contactIntro}>
   <div class="container page narrow">
     <PageIntro title={t.contact} intro={t.forms.contactIntro} />
-    <SiteForm kind="contact" title={t.contact} topics={topics} />
+    <SiteForm kind="contact" title={t.contact} />
     <section class="form-section">
       <h2>{t.forms.direct}</h2>
       {channels.length ? <ul class="contact-list">{channels.map(({ label, href }) => <li><a class="text-link" href={href}>{label}</a></li>)}</ul> : <p>{t.forms.directPending}</p>}

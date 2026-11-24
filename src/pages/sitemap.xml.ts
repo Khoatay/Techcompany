@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 export const GET: APIRoute = async ({ site }) => {
   const [products, demos] = await Promise.all([publishedProducts(), catalog('demos')]);
   const paths = [
-    '/', '/san-pham/', '/lab/', '/dich-vu/', '/gui-van-de/', '/lien-he/',
+    '/', '/san-pham/', '/lab/', '/nuoi-vit/', '/gui-van-de/', '/lien-he/',
     ...products.map(({ id }) => `/san-pham/${id}/`),
     ...demos.map(({ id }) => `/lab/demo/${id}/`),
   ];
