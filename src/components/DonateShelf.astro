@@ -12,7 +12,6 @@ const money = new Intl.NumberFormat(t.lang, { style: 'currency', currency: 'VND'
 {!preview && (
   <div class="donate-notice">
     <p><strong>{donate.number}</strong> <b class="momo-number">{momoNumber}</b></p>
-    <p>{donate.verify}</p>
     <p>{donate.terms}</p>
   </div>
 )}
@@ -60,7 +59,6 @@ const money = new Intl.NumberFormat(t.lang, { style: 'currency', currency: 'VND'
                   <button type="button" class="button button-small button-secondary" data-copy={note} data-success={donate.noteCopied}>{donate.copyNote}</button>
                 </div>
                 <p class="donate-feedback" role="status" data-unavailable={donate.copyUnavailable}></p>
-                <p>{donate.verify}</p>
                 </div>
               </div>
             </details>

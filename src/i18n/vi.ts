@@ -59,7 +59,6 @@ export const vi = {
     browse: 'Đến trang Nuôi Vịt',
     levelsTitle: 'Chọn một mức ủng hộ',
     terms: 'Cảm ơn bạn đã nuôi vịt! Chúc bạn và gia đình luôn bình an, mạnh khỏe, may mắn và phát tài.',
-    verify: 'Trước khi chuyển, hãy kiểm tra tên người nhận là NGUYEN HAI DANG. Dùng MoMo hoặc app ngân hàng để quét mã.',
     number: 'Số MoMo',
     amount: 'Số tiền',
     customAmount: 'Bạn tự chọn số tiền',
