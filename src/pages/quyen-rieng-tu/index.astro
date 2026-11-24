@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import { vi as t } from '../../i18n/vi';
 ---
-<Base title={t.privacy} description={t.privacyPage.intro} noIndex>
+<Base title={t.privacy} description={t.privacyPage.intro}>
   <article class="container page narrow">
-    <PageIntro title={t.privacy} intro={t.privacyPage.intro} badge={t.privacyPage.draft} />
+    <PageIntro title={t.privacy} intro={t.privacyPage.intro} />
     <div class="prose">
       {t.privacyPage.sections.map(({ title, text }) => <section><h2>{title}</h2><p>{text}</p></section>)}
     </div>

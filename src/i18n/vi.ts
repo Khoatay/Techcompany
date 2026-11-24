@@ -58,7 +58,7 @@ export const vi = {
     intro: 'Nếu những ứng dụng của tụi mình hữu ích với bạn, bạn có thể mời đàn vịt một bữa ăn hoặc góp thêm đồ chơi.',
     browse: 'Đến trang Nuôi Vịt',
     levelsTitle: 'Chọn một mức ủng hộ',
-    terms: 'Ủng hộ hoàn toàn tự nguyện, không phải mua hàng và không kèm quyền lợi. Tên các món chỉ là cách gọi vui.',
+    terms: 'Cảm ơn bạn đã nuôi vịt! Chúc bạn và gia đình luôn bình an, mạnh khỏe, may mắn và phát tài.',
     verify: 'Trước khi chuyển, hãy kiểm tra tên người nhận là NGUYEN HAI DANG. Dùng MoMo hoặc app ngân hàng để quét mã.',
     number: 'Số MoMo',
     amount: 'Số tiền',
@@ -122,7 +122,7 @@ export const vi = {
     howTo: 'Mở Zalo, dán tin nhắn vào khung chat rồi bấm gửi. Tin chỉ được gửi khi bạn bấm gửi trong Zalo.',
     messageLabel: 'Tin nhắn đã soạn',
     openZalo: 'Mở Zalo',
-    privacy: 'Đọc bản nháp Quyền riêng tư',
+    privacy: 'Quyền riêng tư',
     sensitive: 'Vui lòng tránh gửi giấy tờ cá nhân, mật khẩu hoặc thông tin của khách hàng.',
     contactIntro: 'Gửi góp ý về app, trao đổi ý tưởng hợp tác hoặc nhắn tụi mình về chủ đề khác.',
     direct: 'Kênh liên hệ trực tiếp',
@@ -131,13 +131,12 @@ export const vi = {
     notifyIntro: 'Nhắn cho tụi mình nếu bạn muốn nhận thông tin khi sản phẩm có bản thương mại.',
   },
   privacyPage: {
-    draft: 'Bản nháp chờ duyệt',
-    intro: 'Trang này mô tả cách website Golden Duck Lab và các biểu mẫu dự kiến xử lý thông tin.',
+    intro: 'Trang này mô tả cách website Golden Duck Lab xử lý thông tin.',
     sections: [
       { title: 'Phiên bản hiện tại', text: 'Website được phục vụ dưới dạng trang tĩnh, không cài mã theo dõi lượt truy cập. Hạ tầng lưu trữ có thể ghi nhật ký kỹ thuật như địa chỉ IP và đường dẫn được truy cập.' },
       { title: 'Biểu mẫu', text: 'Biểu mẫu soạn tin nhắn ngay trên máy của bạn. Website không nhận và không lưu nội dung bạn nhập. Tụi mình chỉ nhận được khi bạn tự gửi tin qua Zalo, và khi đó Zalo xử lý tin nhắn theo chính sách của Zalo.' },
       { title: 'Mục đích sử dụng', text: 'Golden Duck Lab dùng tin nhắn để tìm hiểu nhu cầu, phản hồi yêu cầu và gửi tin về sản phẩm khi bạn đã đề nghị nhận tin.' },
-      { title: 'Yêu cầu xóa', text: 'Nhắn cho tụi mình qua Zalo để yêu cầu xóa cuộc trò chuyện. Thời hạn lưu đang chờ duyệt.' },
+      { title: 'Yêu cầu xóa', text: 'Nhắn cho tụi mình qua Zalo để yêu cầu xóa cuộc trò chuyện.' },
     ],
   },
   notFound: {
