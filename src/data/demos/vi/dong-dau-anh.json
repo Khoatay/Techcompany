@@ -1,0 +1,12 @@
+{
+  "order": 12,
+  "group": "photo",
+  "name": "Đóng dấu ảnh hàng loạt",
+  "summary": "Thêm logo cho cả bộ ảnh trước khi gửi bản xem trước hoặc đăng lên mạng.",
+  "detail": "Studio lưu mẫu dấu riêng cho từng thương hiệu và xem trước vị trí dấu trên nhiều tỉ lệ ảnh.",
+  "image": {
+    "file": "dong-dau-anh.svg",
+    "alt": "Dải ảnh đã đóng dấu cạnh bảng điều chỉnh dấu thương hiệu.",
+    "type": "illustration"
+  }
+}

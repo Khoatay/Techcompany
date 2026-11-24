@@ -1,0 +1,82 @@
+---
+import { formFields, siteContact, type FormKind } from '../forms/config';
+import { vi as t } from '../i18n/vi';
+interface Props {
+  kind: FormKind;
+  title: string;
+  subject?: string;
+  topics?: Record<string, string>;
+}
+const { kind, title, subject = '', topics = {} } = Astro.props;
+const f = t.forms;
+const labels: Record<string, string> = f.labels;
+const options: Record<string, readonly string[]> = f.options;
+const optionList = (name: string) => name === 'topic'
+  ? Object.entries(topics).map(([value, label]) => ({ value, label }))
+  : (options[name] ?? []).map((label) => ({ value: label, label }));
+const { zalo } = siteContact.channels;
+---
+<form class="site-form" data-site-form data-title={subject ? `${title}: ${subject}` : title} hidden>
+  <p class="form-note">{f.sensitive} <a href="/quyen-rieng-tu/">{f.privacy}</a></p>
+  {formFields[kind].map(({ name, type, required }) => {
+    const id = `${kind}-${name}`;
+    return (
+      <div class="field">
+        <label for={id}>{labels[name]}{!required && <span class="optional"> {f.optional}</span>}</label>
+        {type === 'textarea' && <textarea id={id} name={name} rows="4" maxlength="1500" required={required}></textarea>}
+        {type === 'select' && (
+          <select id={id} name={name} required={required}>
+            <option value="">{f.choose}</option>
+            {optionList(name).map(({ value, label }) => <option value={value}>{label}</option>)}
+          </select>
+        )}
+        {(type === 'text' || type === 'email') && <input id={id} name={name} type={type} maxlength="200" required={required} />}
+      </div>
+    );
+  })}
+  <button type="submit" class="button">{f.submit}</button>
+  <div class="form-result" data-result tabindex="-1" hidden>
+    <p class="pending-title" data-result-title></p>
+    <p>{f.howTo}</p>
+    <textarea data-message rows="7" readonly aria-label={f.messageLabel}></textarea>
+    <a class="button" href={zalo} target="_blank" rel="noopener noreferrer">{f.openZalo}</a>
+  </div>
+</form>
+<noscript><p class="form-pending"><a class="text-link" href={zalo}>{f.openZalo}</a></p></noscript>
+<template data-form-copy data-copied={f.copied} data-manual={f.manual}></template>
+
+<script>
+  const copy = document.querySelector<HTMLElement>('[data-form-copy]');
+  document.querySelectorAll<HTMLFormElement>('[data-site-form]').forEach((form) => {
+    form.hidden = false;
+    const topic = new URLSearchParams(location.search).get('topic');
+    const topicField = form.elements.namedItem('topic');
+    if (topic && topicField instanceof HTMLSelectElement && [...topicField.options].some((o) => o.value === topic)) {
+      topicField.value = topic;
+    }
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const lines = [`[Golden Duck Lab] ${form.dataset.title}`];
+      form.querySelectorAll<HTMLElement>('.field').forEach((field) => {
+        const control = field.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input, textarea, select');
+        const label = field.querySelector('label')?.firstChild?.textContent?.trim();
+        if (!control || !control.value.trim()) return;
+        const value = control instanceof HTMLSelectElement ? control.selectedOptions[0].text : control.value.trim();
+        lines.push(`- ${label}: ${value}`);
+      });
+      const result = form.querySelector<HTMLElement>('[data-result]')!;
+      const box = form.querySelector<HTMLTextAreaElement>('[data-message]')!;
+      const heading = form.querySelector<HTMLElement>('[data-result-title]')!;
+      box.value = lines.join('\n');
+      result.hidden = false;
+      try {
+        await navigator.clipboard.writeText(box.value);
+        heading.textContent = copy?.dataset.copied ?? '';
+      } catch {
+        heading.textContent = copy?.dataset.manual ?? '';
+        box.select();
+      }
+      result.focus();
+    });
+  });
+</script>

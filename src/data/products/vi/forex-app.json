@@ -1,0 +1,12 @@
+{
+  "order": 2,
+  "name": "Forex app",
+  "summary": "Ứng dụng về giao dịch ngoại hối.",
+  "status": "internal",
+  "appUrl": "https://trade.goldenducklab.tech/",
+  "image": {
+    "file": "forex-app.svg",
+    "alt": "Máy tính xách tay hiển thị biểu đồ giá, phía sau là thành phố lúc hoàng hôn.",
+    "type": "illustration"
+  }
+}

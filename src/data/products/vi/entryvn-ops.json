@@ -1,0 +1,12 @@
+{
+  "order": 1,
+  "name": "EntryVN Ops",
+  "summary": "Quản lý đơn fast track, e-visa và các dịch vụ dành cho người nước ngoài tại Việt Nam.",
+  "status": "internal",
+  "appUrl": "https://entryvn.goldenducklab.tech/",
+  "image": {
+    "file": "entryvn-ops.svg",
+    "alt": "Nhân viên làm việc trước màn hình máy tính trong văn phòng.",
+    "type": "illustration"
+  }
+}

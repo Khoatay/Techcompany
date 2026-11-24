@@ -1,0 +1,12 @@
+{
+  "order": 44,
+  "name": "Sổ kho bỏ túi",
+  "summary": "PWA cho phép quét mã bằng camera, kiểm kho và xem mặt hàng sắp hết.",
+  "detail": "Người kiểm kho có thể mở danh sách hàng, quét mã và cập nhật số lượng tại kệ.",
+  "image": {
+    "file": "so-kho-bo-tui.svg",
+    "alt": "Điện thoại hiển thị khung ngắm khi quét mã vạch trên thùng hàng trong kho.",
+    "type": "illustration"
+  },
+  "group": "daily"
+}

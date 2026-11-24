@@ -1,0 +1,16 @@
+---
+import { catalog } from '../data/catalog';
+import { vi as t } from '../i18n/vi';
+import Icon from './Icon.astro';
+const ideas = await catalog('ideas');
+---
+<div class="idea-grid">
+  {ideas.map(({ data: idea }) => (
+    <article class="idea-card lift" data-reveal>
+      <div class="idea-top"><span class="icon-tile"><Icon name={idea.icon} /></span><span class="pill">{t.soon}</span></div>
+      <h3>{idea.name}</h3>
+      <p>{idea.summary}</p>
+      {idea.survey && <p class="survey">{t.lab.survey}</p>}
+    </article>
+  ))}
+</div>

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import SiteForm from '../../components/SiteForm.astro';
+import { vi as t } from '../../i18n/vi';
+---
+<Base title={t.problem.title} description={t.problem.intro}>
+  <div class="container page narrow">
+    <PageIntro title={t.problem.title} intro={t.problem.intro} />
+    <SiteForm kind="problem" title={t.problem.title} />
+  </div>
+</Base>

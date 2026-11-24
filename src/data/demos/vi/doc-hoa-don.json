@@ -1,0 +1,12 @@
+{
+  "order": 42,
+  "name": "Trợ lý đọc hóa đơn",
+  "summary": "Chụp hóa đơn, để AI gợi ý dữ liệu cho bảng chi phí và kiểm tra trước khi lưu.",
+  "detail": "Giao diện đặt chứng từ và trường đã trích xuất cạnh nhau để người dùng dễ phát hiện và sửa sai.",
+  "image": {
+    "file": "doc-hoa-don.svg",
+    "alt": "Minh họa ảnh hóa đơn bên cạnh bảng thông tin cần duyệt.",
+    "type": "illustration"
+  },
+  "group": "daily"
+}

@@ -1,0 +1,13 @@
+{
+  "order": 25,
+  "group": "mmo",
+  "name": "Sổ lãi lỗ và đối soát",
+  "summary": "Đối chiếu tiền về với đơn hàng, phí sàn và khoản hoàn để rà chênh lệch.",
+  "detail": "Chủ shop ghép các dòng từ hai bảng xuất, bổ sung giá vốn và xem khoản nào cần kiểm tra trước khi chốt sổ.",
+  "image": {
+    "file": "doi-soat-gian-hang.svg",
+    "alt": "Hai chứng từ được nối theo từng dòng và một dòng cần rà lại được đánh dấu.",
+    "type": "illustration"
+  },
+  "featured": true
+}

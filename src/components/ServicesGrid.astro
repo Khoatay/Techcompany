@@ -1,0 +1,20 @@
+---
+import { catalog } from '../data/catalog';
+import { vi as t } from '../i18n/vi';
+import Icon from './Icon.astro';
+interface Props { preview?: boolean }
+const { preview = false } = Astro.props;
+const Heading = preview ? 'h3' : 'h2';
+const services = await catalog('services');
+---
+<div class="services-grid">
+  {services.map(({ id, data }, index) => (
+    <article class="service-card lift" data-reveal>
+      <span class="icon-tile"><Icon name={index === 0 ? 'code' : 'guide'} /></span>
+      <Heading class="service-title">{data.name}</Heading>
+      <p>{data.summary}</p>
+      {data.items && <ul class="tags">{data.items.map((item) => <li>{item}</li>)}</ul>}
+      {!preview && <a class="button button-secondary" href={`/lien-he/?topic=${id}`}>{t.contact}<Icon name="diagonal" size={18} /></a>}
+    </article>
+  ))}
+</div>

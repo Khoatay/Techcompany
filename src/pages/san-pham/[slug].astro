@@ -1,0 +1,36 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Illustration from '../../components/Illustration.astro';
+import Icon from '../../components/Icon.astro';
+import SiteForm from '../../components/SiteForm.astro';
+import { publishedProducts } from '../../data/catalog';
+import { vi as t } from '../../i18n/vi';
+export async function getStaticPaths() {
+  return (await publishedProducts()).map(({ id, data }) => ({ params: { slug: id }, props: { id, data } }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { id, data } = Astro.props;
+const caseStudy = [data.problem, data.solution, data.result];
+---
+<Base title={data.name} description={data.summary}>
+  <div class="container page">
+    <PageIntro title={data.name} intro={data.summary} badge={t.statuses[data.status]} back={{ href: '/san-pham/', label: t.products.title }} />
+    <div class={data.status === 'updating' ? 'narrow' : 'detail-grid'}>
+      <Illustration image={data.image} narrow={data.status === 'updating'} />
+      {data.status !== 'updating' && <div class="case-study">
+        {t.products.sections.map((heading, index) => <section><h2>{heading}</h2><p>{caseStudy[index] ?? t.updating}</p></section>)}
+        {data.appUrl && <a href={data.appUrl} class="button" target="_blank" rel="noopener noreferrer">{data.status === 'internal' ? t.login : t.openApp}</a>}
+        {data.status === 'internal' && <a href="#nhan-tin" class:list={['button', data.appUrl && 'button-secondary']}>{t.notify}<Icon name="diagonal" size={18} /></a>}
+        {data.demoUrl && <a href={data.demoUrl} class="button">{t.sampleDemo}</a>}
+        {data.websiteUrl && <a href={data.websiteUrl} class="button button-secondary">{t.website}</a>}
+      </div>}
+    </div>
+    {data.status === 'internal' && <section id="nhan-tin" class="form-section">
+      <h2>{t.notify}</h2>
+      <p>{t.forms.notifyIntro}</p>
+      <SiteForm kind="notify" title={t.notify} subject={data.name} />
+    </section>}
+  </div>
+</Base>

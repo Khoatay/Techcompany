@@ -1,0 +1,67 @@
+---
+import AppTile from './AppTile.astro';
+import { catalog } from '../data/catalog';
+import { vi as t } from '../i18n/vi';
+
+const demos = await catalog('demos');
+const groups = Object.entries(t.lab.groups).map(([id, label]) => ({
+  id,
+  label,
+  demos: demos.filter(({ data }) => data.group === id),
+})).filter(({ demos }) => demos.length > 0);
+---
+<section id="demo" aria-labelledby="demo-title" data-demo-shelf>
+  <div class="section-heading demo-heading">
+    <div><h2 id="demo-title">{t.lab.demos}</h2><p>{t.lab.demoIntro}</p></div>
+  </div>
+  <div class="demo-filters" role="group" aria-label={t.lab.filterLabel} hidden>
+    <button type="button" data-filter="all" data-count={t.lab.demoCount(demos.length)} aria-controls="demo-results" aria-pressed="true">{t.lab.allGroups}</button>
+    {groups.map(({ id, label, demos }) => (
+      <button type="button" data-filter={id} data-count={t.lab.demoCount(demos.length)} aria-controls="demo-results" aria-pressed="false">{label}</button>
+    ))}
+  </div>
+  <p class="demo-filter-status" role="status"></p>
+  <div class="demo-results" id="demo-results">
+    {groups.map(({ id, label, demos }) => (
+      <section class="demo-group" data-group={id} data-theme={id} aria-labelledby={`group-${id}`}>
+        <h3 id={`group-${id}`}>{label}</h3>
+        <div class="app-grid">{demos.map((demo) => <AppTile app={demo} heading="h4" />)}</div>
+      </section>
+    ))}
+  </div>
+</section>
+
+<script>
+  for (const shelf of document.querySelectorAll('[data-demo-shelf]')) {
+    const filters = shelf.querySelector<HTMLElement>('.demo-filters');
+    const results = shelf.querySelector<HTMLElement>('.demo-results');
+    const status = shelf.querySelector('.demo-filter-status');
+    if (!filters || !results || !status) continue;
+
+    const buttons = filters.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const groups = results.querySelectorAll<HTMLElement>('[data-group]');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let animation: Animation | undefined;
+
+    filters.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
+      if (!button || button.getAttribute('aria-pressed') === 'true') return;
+
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      for (const group of groups) {
+        group.hidden = button.dataset.filter !== 'all' && group.dataset.group !== button.dataset.filter;
+      }
+      status.textContent = button.dataset.count ?? '';
+      animation?.cancel();
+      if (!reducedMotion.matches) {
+        animation = results.animate([{ transform: 'translateY(6px)' }, { transform: 'none' }], {
+          duration: 220,
+          easing: 'ease-out',
+        });
+      }
+    });
+
+    reducedMotion.addEventListener('change', () => animation?.cancel());
+    filters.hidden = false;
+  }
+</script>

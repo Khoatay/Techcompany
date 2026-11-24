@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import IdeaGrid from '../../components/IdeaGrid.astro';
+import DemoShelf from '../../components/DemoShelf.astro';
+import { vi as t } from '../../i18n/vi';
+---
+<Base title={t.lab.title} description={t.lab.intro}>
+  <div class="container page">
+    <PageIntro title={t.lab.title} intro={t.lab.intro} />
+    <section aria-labelledby="idea-title">
+      <div class="section-heading"><h2 id="idea-title">{t.lab.ideas}</h2></div>
+      <IdeaGrid />
+    </section>
+    <div class="demo-section"><DemoShelf /></div>
+  </div>
+</Base>

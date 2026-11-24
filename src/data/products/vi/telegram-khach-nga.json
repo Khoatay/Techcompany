@@ -1,0 +1,11 @@
+{
+  "order": 4,
+  "name": "Telegram Mini App cho khách Nga",
+  "summary": "Ứng dụng nhỏ của EntryVN trên Telegram dành cho khách Nga.",
+  "status": "updating",
+  "image": {
+    "file": "telegram-khach-nga.svg",
+    "alt": "Khách du lịch châu Âu cầm điện thoại có giao diện chat làm mờ tại sân bay Việt Nam.",
+    "type": "illustration"
+  }
+}

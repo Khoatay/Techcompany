@@ -1,0 +1,12 @@
+{
+  "order": 34,
+  "group": "learning",
+  "name": "Quầy bánh phân số",
+  "summary": "Chia bánh thành các phần bằng nhau để làm quen với phân số.",
+  "detail": "Trẻ chọn các miếng bánh theo đơn mẫu rồi so sánh hai cách chia biểu diễn cùng một phần của chiếc bánh.",
+  "image": {
+    "file": "quay-banh-phan-so.svg",
+    "alt": "Trò chơi quầy bánh với hai đĩa, các lát bánh và thẻ phân số.",
+    "type": "illustration"
+  }
+}

@@ -9,6 +9,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.0",
     "astro": "5.18.2"
   }
 }

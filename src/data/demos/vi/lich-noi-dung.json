@@ -1,0 +1,12 @@
+{
+  "order": 21,
+  "group": "mmo",
+  "name": "Lịch nội dung đa kênh",
+  "summary": "Lên lịch bài đăng theo kênh và theo dõi bài nào đang chờ duyệt.",
+  "detail": "Nhóm nội dung kéo bản nháp vào lịch tuần và tự duyệt trước khi đăng trên từng kênh.",
+  "image": {
+    "file": "lich-noi-dung.svg",
+    "alt": "Lịch dạng cột với các thẻ bài theo ngày và kênh.",
+    "type": "illustration"
+  }
+}

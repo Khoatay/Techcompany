@@ -1,0 +1,12 @@
+{
+  "order": 45,
+  "name": "Sổ bàn giao ca",
+  "summary": "Ghi lại những việc đang làm dở và đầu việc cần theo dõi ở ca tiếp theo.",
+  "detail": "Người nhận ca xem các mục theo mức ưu tiên, đọc ghi chú và xác nhận đã tiếp nhận.",
+  "image": {
+    "file": "ban-giao-ca.svg",
+    "alt": "Minh họa bảng bàn giao với các cột việc cần xử lý và việc đã tiếp nhận.",
+    "type": "illustration"
+  },
+  "group": "daily"
+}

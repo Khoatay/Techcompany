@@ -1,0 +1,12 @@
+{
+  "order": 31,
+  "group": "learning",
+  "name": "Phòng Hóa ảo",
+  "summary": "Khám phá sự đổi màu của chất chỉ thị trong một mô phỏng trực quan.",
+  "detail": "Học sinh chọn môi trường trong mô phỏng, quan sát sự đổi màu và ghi lại dự đoán.",
+  "image": {
+    "file": "phong-hoa-ao.svg",
+    "alt": "Bàn thí nghiệm mô phỏng có bình đổi màu và bảng chọn môi trường.",
+    "type": "illustration"
+  }
+}

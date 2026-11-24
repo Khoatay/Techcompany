@@ -1,0 +1,28 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import Illustration from '../../../components/Illustration.astro';
+import { catalog } from '../../../data/catalog';
+import { vi as t } from '../../../i18n/vi';
+export async function getStaticPaths() {
+  return (await catalog('demos')).map(({ id, data }) => ({ params: { slug: id }, props: { data } }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { data } = Astro.props;
+---
+<Base title={data.name} description={data.summary}>
+  <article class="container page">
+    <PageIntro title={data.name} intro={data.summary} badge={t.demoStatus} back={{ href: '/lab/#demo', label: t.lab.demos }} />
+    <div class="detail-grid">
+      <Illustration image={data.image} />
+      <div class="demo-detail">
+        <p class="lead">{data.detail}</p>
+        {(data.demoUrl || data.websiteUrl) && <div class="actions">
+          {data.demoUrl && <a href={data.demoUrl} class="button">{t.openDemo}</a>}
+          {data.websiteUrl && <a href={data.websiteUrl} class="button button-secondary">{t.website}</a>}
+        </div>}
+      </div>
+    </div>
+  </article>
+</Base>

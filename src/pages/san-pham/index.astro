@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import AppTile from '../../components/AppTile.astro';
+import { publishedProducts } from '../../data/catalog';
+import { vi as t } from '../../i18n/vi';
+const products = await publishedProducts();
+---
+<Base title={t.products.title} description={t.products.intro}>
+  <div class="container page">
+    <PageIntro title={t.products.title} intro={t.products.intro} />
+    <div class="app-grid">
+      {products.map((product) => <AppTile app={product} heading="h2" />)}
+    </div>
+  </div>
+</Base>

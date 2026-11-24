@@ -1,0 +1,12 @@
+{
+  "order": 22,
+  "group": "mmo",
+  "name": "Sổ link affiliate",
+  "summary": "Gom link theo chiến dịch và đối chiếu với báo cáo do nền tảng cung cấp.",
+  "detail": "Người làm nội dung nhóm link theo kênh, lưu ghi chú và xem lại các mục cần rà soát sau khi nhập báo cáo.",
+  "image": {
+    "file": "theo-doi-affiliate.svg",
+    "alt": "Luồng thẻ nối các kênh nội dung với thư mục link và bước đối chiếu.",
+    "type": "illustration"
+  }
+}

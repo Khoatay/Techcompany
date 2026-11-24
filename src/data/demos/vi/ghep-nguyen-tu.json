@@ -1,0 +1,13 @@
+{
+  "order": 32,
+  "group": "learning",
+  "name": "Ghép nguyên tử",
+  "summary": "Ghép mô hình phân tử và tập cân bằng phương trình qua trò chơi.",
+  "detail": "Học sinh ghép các nguyên tử thành phân tử rồi đếm số nguyên tử mỗi loại ở hai vế để kiểm tra.",
+  "image": {
+    "file": "ghep-nguyen-tu.svg",
+    "alt": "Mô hình phân tử nước trên máy tính bảng và trên bàn, mỗi mô hình có một quả cầu đỏ nối với hai quả cầu trắng.",
+    "type": "illustration"
+  },
+  "featured": true
+}
