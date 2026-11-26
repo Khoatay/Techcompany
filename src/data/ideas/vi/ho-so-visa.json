@@ -2,6 +2,8 @@
   "order": 4,
   "name": "Công cụ hồ sơ xin visa",
   "summary": "Giúp người Việt chuẩn bị hồ sơ xin visa nước ngoài. Công cụ độc lập với các cơ quan nhà nước.",
-  "icon": "paper",
-  "survey": true
+  "problem": "Mỗi nước một danh sách giấy tờ, dễ thiếu và phải làm lại.",
+  "audience": "Công ty du lịch nhỏ, người tự làm hồ sơ",
+  "stage": "survey",
+  "icon": "paper"
 }

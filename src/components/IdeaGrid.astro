@@ -5,12 +5,16 @@ import Icon from './Icon.astro';
 const ideas = await catalog('ideas');
 ---
 <div class="idea-grid">
-  {ideas.map(({ data: idea }) => (
-    <article class="idea-card lift" data-reveal>
-      <div class="idea-top"><span class="icon-tile"><Icon name={idea.icon} /></span><span class="pill">{t.soon}</span></div>
+  {ideas.map(({ id, data: idea }) => (
+    <article class="idea-card lift" data-reveal data-stage={idea.stage}>
+      <div class="idea-top"><span class="icon-tile"><Icon name={idea.icon} /></span><span class="pill">{t.lab.stages[idea.stage]}</span></div>
       <h3>{idea.name}</h3>
       <p>{idea.summary}</p>
-      {idea.survey && <p class="survey">{t.lab.survey}</p>}
+      <dl class="idea-facts">
+        <div><dt>{t.lab.problemLabel}</dt><dd>{idea.problem}</dd></div>
+        <div><dt>{t.lab.audienceLabel}</dt><dd>{idea.audience}</dd></div>
+      </dl>
+      {idea.stage === 'survey' && <a class="text-link" href={`/gui-van-de/?y=${id}`}>{t.lab.need}</a>}
     </article>
   ))}
 </div>

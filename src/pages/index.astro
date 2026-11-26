@@ -24,6 +24,26 @@ const products = await publishedProducts();
         <figcaption>{t.imageTypes.illustration}</figcaption>
       </figure>
     </section>
+    <section class="container section principles" aria-labelledby="principles-title">
+      <h2 id="principles-title">{t.principles.title}</h2>
+      <ol class="principle-list">
+        {t.principles.items.map((item) => <li><h3>{item.title}</h3><p>{item.text}</p></li>)}
+      </ol>
+    </section>
+    <section class="container section-tight" aria-labelledby="listening-title">
+      <div class="cta listening" data-reveal>
+        <div class="listening-copy">
+          <h2 id="listening-title">{t.listening.title}</h2>
+          <p>{t.listening.intro}</p>
+          <div class="actions">
+            <a class="button button-secondary" href="/gui-van-de/">{t.problem.title}</a>
+          </div>
+        </div>
+        <ul class="listening-groups">
+          {t.listening.groups.map((group) => <li><h3>{group.title}</h3><p>{group.text}</p></li>)}
+        </ul>
+      </div>
+    </section>
     <section class="container section product-shelf" id="san-pham" aria-labelledby="products-title">
       <div class="section-heading">
         <h2 id="products-title">{t.products.title}</h2>

@@ -1,0 +1,9 @@
+{
+  "order": 2,
+  "name": "Duck Report",
+  "summary": "Nhập số liệu một lần, xuất báo cáo Word đúng mẫu của đơn vị để bạn kiểm tra rồi gửi.",
+  "problem": "Báo cáo định kỳ phải gõ lại từ đầu theo cùng một mẫu.",
+  "audience": "Hành chính, văn thư, giáo viên",
+  "stage": "survey",
+  "icon": "paper"
+}

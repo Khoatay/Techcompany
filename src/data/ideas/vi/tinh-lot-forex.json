@@ -2,6 +2,8 @@
   "order": 3,
   "name": "Máy tính khối lượng lệnh Forex",
   "summary": "Tính khối lượng lệnh (lot) theo mức rủi ro đã chọn. Công cụ dự kiến miễn phí, dùng để tham khảo khi tự tính toán.",
-  "icon": "chart",
-  "survey": false
+  "problem": "Tính lot bằng tay trước mỗi lệnh dễ sai, nhất là khi đổi cặp tiền.",
+  "audience": "Trader",
+  "stage": "survey",
+  "icon": "chart"
 }

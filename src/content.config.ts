@@ -52,7 +52,9 @@ const ideas = defineCollection({
   loader: glob({ base: './src/data/ideas/vi', pattern: '*.json' }),
   schema: card.extend({
     icon: z.enum(['book', 'flag', 'chart', 'paper']),
-    survey: z.boolean().default(false),
+    problem: text,
+    audience: text,
+    stage: z.enum(['survey', 'later']),
   }),
 });
 
