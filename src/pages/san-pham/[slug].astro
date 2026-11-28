@@ -36,6 +36,10 @@ const caseStudy = [data.problem, data.solution, data.result];
       <h2>Dành cho IB (affiliate)</h2>
       <p class="muted-note">Nếu bạn giới thiệu khách mở tài khoản sàn hoặc mua quỹ, app là công cụ chăm sóc cộng đồng mang thương hiệu của bạn.</p>
       <ul class="feature-grid">{data.ibFeatures.map((f) => <li><h3>{f.title}</h3><p>{f.text}</p></li>)}</ul>
+      {data.ibGuide && <>
+        <h3 class="sub-head">Hướng dẫn cho IB</h3>
+        <div class="guide-steps">{data.ibGuide.map((g) => <section><h3>{g.title}</h3><ol>{g.steps.map((st) => <li>{st}</li>)}</ol></section>)}</div>
+      </>}
     </section>}
     {data.screens && <section class="product-block">
       <h2>Hình ảnh thực tế</h2>
@@ -47,7 +51,7 @@ const caseStudy = [data.problem, data.solution, data.result];
         </figure>) })}</div>
     </section>}
     {data.guide && <section class="product-block">
-      <h2>Hướng dẫn bắt đầu</h2>
+      <h2>Hướng dẫn bắt đầu cho trader</h2>
       <div class="guide-steps">{data.guide.map((g) => <section><h3>{g.title}</h3><ol>{g.steps.map((st) => <li>{st}</li>)}</ol></section>)}</div>
       {data.appUrl && <a href={data.appUrl} class="button" target="_blank" rel="noopener noreferrer">{t.openApp}</a>}
     </section>}

@@ -33,6 +33,7 @@ const products = defineCollection({
     features: z.array(z.object({ title: text, text })).optional(),
     ibFeatures: z.array(z.object({ title: text, text })).optional(),
     guide: z.array(z.object({ title: text, steps: z.array(text).min(1) })).optional(),
+    ibGuide: z.array(z.object({ title: text, steps: z.array(text).min(1) })).optional(),
     note: text.optional(),
     draft: z.boolean().default(false),
   }).superRefine((product, context) => {

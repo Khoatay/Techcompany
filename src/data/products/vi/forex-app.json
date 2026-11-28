@@ -113,7 +113,7 @@
       {
         "file": "quy.png",
         "alt": "Trang quản lý quỹ với các luật lỗ ngày, lỗ tổng.",
-        "caption": "Theo dõi luật quỹ, có sẵn gói TenTrade"
+        "caption": "Theo dõi luật quỹ: gói có sẵn hoặc tự thêm luật"
       },
       {
         "file": "tai-khoan.png",
@@ -131,6 +131,26 @@
         "caption": "Hỏi AI khi chưa hiểu"
       },
       {
+        "file": "tin-hieu.png",
+        "alt": "Trang theo dõi kênh Telegram với các lệnh đọc được.",
+        "caption": "IB · Theo dõi nhóm Telegram, app tự lọc ra lệnh"
+      },
+      {
+        "file": "danh-gia.png",
+        "alt": "Bảng đánh giá các kênh tín hiệu: trùng khớp, xung đột, xu hướng H4.",
+        "caption": "IB · Đánh giá lệnh của nhóm: trùng khớp, xung đột, chấm bằng giá MT5"
+      },
+      {
+        "file": "chia-se.png",
+        "alt": "Tạo ảnh khoe lệnh chốt lời XAUUSD +20.7 pip.",
+        "caption": "IB · Khoe lệnh: ảnh và bài đăng tạo sẵn"
+      },
+      {
+        "file": "thanh-tich.png",
+        "alt": "Trang thành tích công khai với đường lợi nhuận và thống kê.",
+        "caption": "IB · Khoe tài khoản bằng trang thành tích công khai"
+      },
+      {
         "file": "mobile-don-gian.png",
         "alt": "Giao diện đơn giản trên điện thoại.",
         "caption": "Chế độ Đơn giản trên điện thoại",
@@ -140,32 +160,76 @@
   },
   "ibFeatures": [
     {
-      "title": "Thương hiệu của bạn",
-      "text": "Đổi tên, logo, màu, khẩu hiệu, website. Mọi màn hình, banner và bài chia sẻ đều mang thương hiệu của bạn thay vì Golden Duck."
+      "title": "Theo dõi nhóm Telegram",
+      "text": "Dán @tên hoặc link mời của kênh, nhóm tín hiệu. App tự đọc tin, lọc ra lệnh (cặp, mua/bán, giá vào, SL, TP) và báo lệnh mới qua Telegram của bạn. Một chạm để tính lot cho lệnh đó."
     },
     {
-      "title": "Link giới thiệu và ưu đãi",
-      "text": "Gắn link IB của bạn cho từng sàn, từng quỹ. Trang Ưu đãi gom mã giảm giá quỹ, bonus sàn, khuyến mãi công cụ cho khách."
+      "title": "Đánh giá lệnh của nhóm",
+      "text": "Chấm lại từng lệnh nhóm đã đưa bằng giá MT5 thật: chạm TP hay SL trước, lãi lỗ bao nhiêu pip, R. Ra bảng thành tích từng kênh và độ trùng khớp giữa các kênh, để biết nhóm nào đáng tin, nhóm nào chỉ khoe lệnh thắng."
     },
     {
-      "title": "Cửa hàng",
-      "text": "Bày bán bot, indicator MT5/TradingView, khoá học, tài liệu, có mô tả và link mua."
+      "title": "Khoe lệnh",
+      "text": "Chọn một lệnh đã đóng, app tạo ngay ảnh banner (cặp, pip, giá vào, giá ra, R) và nội dung bài đăng có thương hiệu, link của bạn. Tải ảnh, sao chép, hoặc gửi thẳng vào nhóm Telegram."
     },
     {
-      "title": "Nhóm cộng đồng",
-      "text": "Liệt kê kênh và nhóm Telegram của bạn để khách vào nhận quà, tài liệu, trò chuyện."
+      "title": "Khoe tài khoản",
+      "text": "Tạo trang Thành tích công khai từ lệnh đọc thẳng từ MT5: tổng pip, tỷ lệ thắng, profit factor, đường lợi nhuận, thống kê theo tháng. Có thể ẩn số tiền, chỉ hiện pip và R. Đăng lên web riêng hoặc gửi file cho khách."
     },
     {
-      "title": "Chia sẻ và thành tích công khai",
-      "text": "Biến nhật ký lệnh thành ảnh đăng mạng xã hội hoặc một trang web thành tích riêng, kèm link giới thiệu, để chứng minh năng lực với khách."
+      "title": "Đăng tự động",
+      "text": "Bật một lần: mỗi lệnh đóng trên tài khoản bạn chọn tự thành bài kèm ảnh, cuối tuần tự đăng thống kê tuần, mỗi sáng đăng lịch tin mạnh. Nhóm luôn có nội dung mà bạn không phải ngồi soạn."
     },
     {
-      "title": "Tín hiệu và AI",
-      "text": "Kịch bản AI phân tích đăng thành tín hiệu một chạm. Theo dõi kênh tín hiệu Telegram và đối chiếu kết quả thật với giá."
+      "title": "Tín hiệu từ AI",
+      "text": "Kịch bản AI phân tích (giá vào, SL, TP, % xác suất) đăng thành tín hiệu một chạm, ghi rõ là do AI phân tích theo bộ quy tắc nào."
+    },
+    {
+      "title": "Thương hiệu, ưu đãi, cửa hàng",
+      "text": "Đổi tên, logo, màu cho cả app và mọi ảnh chia sẻ. Gắn link IB cho từng sàn, quỹ; trang Ưu đãi, Cửa hàng (bot, indicator, khoá học) và Nhóm cộng đồng cho khách."
     },
     {
       "title": "Bản phát cho khách",
-      "text": "Cấu hình xong, xuất một gói cấu hình. Khách của bạn dùng bản app chỉ xem, thấy đúng thương hiệu, ưu đãi và link của bạn."
+      "text": "Cấu hình xong, xuất một gói. Khách của bạn dùng bản app chỉ xem, thấy đúng thương hiệu, ưu đãi và link giới thiệu của bạn."
+    }
+  ],
+  "ibGuide": [
+    {
+      "title": "Theo dõi và đánh giá nhóm Telegram",
+      "steps": [
+        "Vào Tín hiệu Telegram, dán @tên kênh hoặc link mời (t.me/+…) rồi bấm Thêm.",
+        "Bấm 🔔 để nhận lệnh mới qua Telegram; nối Telegram một lần ở Tài khoản & AI.",
+        "Nối MT5 qua bridge, mở tab \"Đánh giá kênh\" rồi bấm \"Chấm lại bằng dữ liệu giá MT5\" để xem thành tích thật của từng kênh."
+      ]
+    },
+    {
+      "title": "Khoe một lệnh",
+      "steps": [
+        "Vào Chia sẻ cộng đồng → Kết quả lệnh, chọn lệnh đã đóng.",
+        "Sửa nội dung nếu muốn, bấm Tải ảnh PNG, Sao chép nội dung, hoặc chọn nhóm rồi Gửi lên Telegram."
+      ]
+    },
+    {
+      "title": "Khoe tài khoản",
+      "steps": [
+        "Vào Thành tích công khai, chọn tài khoản và khoảng thời gian, đặt tiêu đề.",
+        "Tích \"Ẩn số tiền\" nếu chỉ muốn hiện pip, R, tỷ lệ thắng; tích \"Chỉ dùng lệnh đọc thẳng từ MT5\" để khách tin số liệu.",
+        "Bấm Tải file HTML để đăng lên web riêng (GitHub Pages, Netlify…) hoặc gửi cho khách."
+      ]
+    },
+    {
+      "title": "Đăng tự động vào nhóm",
+      "steps": [
+        "Vào Chia sẻ cộng đồng → Đăng tự động.",
+        "Chọn nhóm Telegram, chọn tài khoản cần đăng lệnh đóng, bật thống kê tuần và lịch tin mạnh.",
+        "Để app mở trên máy luôn bật hoặc VPS thì bài đăng đều đặn nhất."
+      ]
+    },
+    {
+      "title": "Gắn thương hiệu và link IB",
+      "steps": [
+        "Vào Cá nhân hoá: tải logo, đặt tên, màu, khẩu hiệu, website. Ô Xem trước hiện ngay thay đổi.",
+        "Vào Ưu đãi, Cửa hàng, Nhóm cộng đồng để thêm link IB, mã giảm giá, sản phẩm và nhóm của bạn."
+      ]
     }
   ]
 }
