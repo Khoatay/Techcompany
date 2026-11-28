@@ -14,3 +14,11 @@ export function illustration(file: string) {
   if (!asset) throw new Error(`Missing illustration photo: ${file}`);
   return asset;
 }
+
+const screens = import.meta.glob<ImageMetadata>('../assets/screens/*/*.png', { eager: true, import: 'default' });
+
+export function screen(dir: string, file: string) {
+  const asset = screens[`../assets/screens/${dir}/${file}`];
+  if (!asset) throw new Error(`Missing screenshot: ${dir}/${file}`);
+  return asset;
+}

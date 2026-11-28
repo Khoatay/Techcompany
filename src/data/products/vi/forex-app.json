@@ -1,12 +1,171 @@
 {
   "order": 2,
-  "name": "Forex app",
-  "summary": "Ứng dụng về giao dịch ngoại hối.",
-  "status": "internal",
+  "name": "Golden Duck Trade",
+  "summary": "Trợ lý cho trader forex dùng MT5 và cho IB (affiliate): tính lot an toàn, nhật ký lệnh tự động, theo dõi luật quỹ, AI phân tích theo cách bạn trade, cùng bộ công cụ để IB chăm sóc cộng đồng. Dùng thử 7 ngày, không cần đăng ký.",
+  "status": "live",
   "appUrl": "https://trade.goldenducklab.tech/",
   "image": {
     "file": "forex-app.svg",
-    "alt": "Máy tính xách tay hiển thị biểu đồ giá, phía sau là thành phố lúc hoàng hôn.",
+    "alt": "Laptop hiển thị biểu đồ nến ngoại hối cạnh cửa sổ lúc chạng vạng.",
     "type": "illustration"
-  }
+  },
+  "problem": "Mình trade forex trên MT5 và thi quỹ. Mỗi ngày phải tự bấm máy tính để ra lot, ghi nhật ký bằng Excel, tự canh lỗ ngày, lỗ tổng, luật nhất quán của quỹ, và đọc chart theo quy tắc riêng trên nhiều cặp. Chỉ một lần quên luật là mất tài khoản quỹ.",
+  "solution": "Golden Duck Trade nối với MT5 qua một chương trình nhỏ (bridge) chạy trên máy bạn. Bridge chỉ ĐỌC lịch sử và giá, không đặt lệnh hộ. App tự lập nhật ký, chấm điểm kỷ luật, cảnh báo khi sắp chạm luật quỹ và cho AI phân tích từng cặp theo bộ quy tắc bạn tự dạy, kèm kịch bản lệnh và % xác suất. Luật quỹ có sẵn cho FTMO, The5ers, FundedNext và TenTrade. Quỹ khác bạn tự nhập luật trong vài phút, hoặc gửi yêu cầu để tụi mình thêm vào danh sách có sẵn.",
+  "result": "Mình dùng hằng ngày cho tài khoản thật và tài khoản quỹ. Mở app là dùng thử ngay 7 ngày, không cần đăng ký. Sau 7 ngày, dùng tiếp miễn phí bằng cách mở tài khoản sàn qua link IB của Golden Duck (hoàn 100% hoa hồng), hoặc trả phí. Muốn dùng AI nhiều hơn lượt có sẵn, bạn gắn khoá API riêng (Claude, ChatGPT, Gemini, DeepSeek…).",
+  "features": [
+    {
+      "title": "Tính lot an toàn",
+      "text": "Nhập số dư, % rủi ro, stop loss: ra ngay lot, tiền rủi ro, ký quỹ và lợi nhuận nếu chạm TP. Có cả vàng, bạc, chỉ số."
+    },
+    {
+      "title": "Nhật ký lệnh tự động",
+      "text": "Lấy lịch sử thật từ MT5, không phải gõ tay. Ghi chú setup, cảm xúc cho từng lệnh."
+    },
+    {
+      "title": "Thống kê và chấm điểm",
+      "text": "Đường vốn, tỷ lệ thắng, profit factor, lệnh FOMO. AI chấm điểm kỷ luật khi bạn bấm nút, không tự tốn lượt."
+    },
+    {
+      "title": "Quản lý quỹ (prop firm)",
+      "text": "Có sẵn luật FTMO, The5ers, FundedNext, TenTrade theo từng gói; quỹ khác tự thêm luật: lỗ ngày, lỗ tổng, nhất quán, số lệnh mở cùng lúc, tin mạnh, giữ lệnh cuối tuần, ngày rút lợi nhuận. Cần quỹ mới có sẵn? Gửi yêu cầu cho tụi mình."
+    },
+    {
+      "title": "AI phân tích theo quy tắc của bạn",
+      "text": "Dạy AI cách bạn trade (ICT, SMC hay quy tắc riêng). AI đọc nến nhiều khung và đưa 1–3 kịch bản lệnh: giá vào, SL, TP, R:R, % xác suất."
+    },
+    {
+      "title": "Dùng trên mọi máy",
+      "text": "Mở trên trình duyệt PC, tablet, điện thoại. Hồ sơ, thu chi, quỹ, bản phân tích đồng bộ theo tài khoản."
+    }
+  ],
+  "guide": [
+    {
+      "title": "1. Mở app và dùng thử",
+      "steps": [
+        "Mở trade.goldenducklab.tech, bấm \"Dùng thử 7 ngày\". Không cần email hay mật khẩu.",
+        "Muốn giữ dữ liệu và dùng trên nhiều máy: bấm thanh \"Dùng thử\" trên cùng (hoặc vào Tài khoản & AI), đặt email và mật khẩu.",
+        "Trên điện thoại: mở bằng Chrome/Safari, chọn \"Thêm vào màn hình chính\" để dùng như app."
+      ]
+    },
+    {
+      "title": "2. Nối MT5 (để có nhật ký lệnh thật)",
+      "steps": [
+        "Vào Tài khoản & AI, làm theo hướng dẫn nối bridge trên máy Windows đang cài MT5 (tạo mã nối, chạy bridge, dán mã).",
+        "Bridge chỉ đọc dữ liệu, không thể đặt hay đóng lệnh.",
+        "Vào Tài khoản, bấm thêm tài khoản, nhập số tài khoản, mật khẩu chỉ đọc (investor) và máy chủ. Có nhiều tài khoản quỹ thì chọn \"Tự tạo bản MT5 mới\" cho từng tài khoản."
+      ]
+    },
+    {
+      "title": "3. Cài luật quỹ",
+      "steps": [
+        "Vào Quỹ, chọn gói có sẵn (FTMO, The5ers, FundedNext, TenTrade) hoặc tự nhập luật cho quỹ khác.",
+        "App cảnh báo khi sắp chạm lỗ ngày, lỗ tổng, luật nhất quán hay sắp có tin mạnh."
+      ]
+    },
+    {
+      "title": "4. Dạy AI và phân tích",
+      "steps": [
+        "Vào AI học trade, chọn mẫu ICT/SMC hoặc viết quy tắc của bạn, có thể tải PDF, ghi chú, phụ đề video để AI học.",
+        "Vào AI phân tích, chọn bộ quy tắc, thêm cặp tiền rồi bấm Phân tích. Mỗi cặp mất khoảng 20–60 giây.",
+        "Kịch bản nào ưng ý thì bấm \"Đăng thành tín hiệu\" để chia sẻ lên Telegram hoặc nhóm."
+      ]
+    },
+    {
+      "title": "5. Gắn khoá AI riêng (không bắt buộc)",
+      "steps": [
+        "Mỗi ngày có lượt AI miễn phí. Cần nhiều hơn: vào Tài khoản & AI, chọn nhà cung cấp, dán khoá API của bạn.",
+        "Khoá được mã hoá trên máy chủ và chỉ dùng cho tài khoản của bạn."
+      ]
+    },
+    {
+      "title": "6. Sau 7 ngày dùng thử",
+      "steps": [
+        "Cách 1, miễn phí: mở tài khoản sàn qua link IB của Golden Duck (hoàn 100% hoa hồng cho bạn), rồi gửi số tài khoản MT5 trong app để được mở khoá.",
+        "Cách 2: trả phí theo tháng.",
+        "Dữ liệu trong thời gian dùng thử vẫn được giữ nguyên."
+      ]
+    }
+  ],
+  "note": "App là công cụ hỗ trợ, không phải lời khuyên đầu tư. Phân tích AI chỉ để tham khảo, bạn tự quyết định và chịu trách nhiệm với lệnh của mình.",
+  "screens": {
+    "dir": "forex",
+    "items": [
+      {
+        "file": "thong-ke.png",
+        "alt": "Trang thống kê với đường vốn, tỷ lệ thắng và profit factor.",
+        "caption": "Thống kê: đường vốn, tỷ lệ thắng, profit factor"
+      },
+      {
+        "file": "ai-phan-tich.png",
+        "alt": "Trang AI phân tích với kết quả cho XAUUSD và EURUSD.",
+        "caption": "AI phân tích nhiều cặp theo bộ quy tắc của bạn"
+      },
+      {
+        "file": "ai-kich-ban.png",
+        "alt": "Các kịch bản lệnh AI đề xuất kèm giá vào, SL, TP và xác suất.",
+        "caption": "Kịch bản lệnh kèm % xác suất, đăng thành tín hiệu một chạm"
+      },
+      {
+        "file": "nhat-ky.png",
+        "alt": "Nhật ký lệnh với điểm kỷ luật và nhận xét.",
+        "caption": "Nhật ký lệnh và chấm điểm kỷ luật"
+      },
+      {
+        "file": "quy.png",
+        "alt": "Trang quản lý quỹ với các luật lỗ ngày, lỗ tổng.",
+        "caption": "Theo dõi luật quỹ, có sẵn gói TenTrade"
+      },
+      {
+        "file": "tai-khoan.png",
+        "alt": "Danh sách tài khoản MT5 với số dư và lãi lỗ.",
+        "caption": "Nhiều tài khoản MT5 trên một màn hình"
+      },
+      {
+        "file": "tinh-lot.png",
+        "alt": "Máy tính khối lượng lệnh cho EURUSD.",
+        "caption": "Tính lot theo % rủi ro"
+      },
+      {
+        "file": "chat.png",
+        "alt": "Trò chuyện với trợ lý AI Golden Duck.",
+        "caption": "Hỏi AI khi chưa hiểu"
+      },
+      {
+        "file": "mobile-don-gian.png",
+        "alt": "Giao diện đơn giản trên điện thoại.",
+        "caption": "Chế độ Đơn giản trên điện thoại",
+        "phone": true
+      }
+    ]
+  },
+  "ibFeatures": [
+    {
+      "title": "Thương hiệu của bạn",
+      "text": "Đổi tên, logo, màu, khẩu hiệu, website. Mọi màn hình, banner và bài chia sẻ đều mang thương hiệu của bạn thay vì Golden Duck."
+    },
+    {
+      "title": "Link giới thiệu và ưu đãi",
+      "text": "Gắn link IB của bạn cho từng sàn, từng quỹ. Trang Ưu đãi gom mã giảm giá quỹ, bonus sàn, khuyến mãi công cụ cho khách."
+    },
+    {
+      "title": "Cửa hàng",
+      "text": "Bày bán bot, indicator MT5/TradingView, khoá học, tài liệu, có mô tả và link mua."
+    },
+    {
+      "title": "Nhóm cộng đồng",
+      "text": "Liệt kê kênh và nhóm Telegram của bạn để khách vào nhận quà, tài liệu, trò chuyện."
+    },
+    {
+      "title": "Chia sẻ và thành tích công khai",
+      "text": "Biến nhật ký lệnh thành ảnh đăng mạng xã hội hoặc một trang web thành tích riêng, kèm link giới thiệu, để chứng minh năng lực với khách."
+    },
+    {
+      "title": "Tín hiệu và AI",
+      "text": "Kịch bản AI phân tích đăng thành tín hiệu một chạm. Theo dõi kênh tín hiệu Telegram và đối chiếu kết quả thật với giá."
+    },
+    {
+      "title": "Bản phát cho khách",
+      "text": "Cấu hình xong, xuất một gói cấu hình. Khách của bạn dùng bản app chỉ xem, thấy đúng thương hiệu, ưu đãi và link của bạn."
+    }
+  ]
 }

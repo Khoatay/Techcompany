@@ -28,6 +28,12 @@ const products = defineCollection({
     solution: text.optional(),
     result: text.optional(),
     demoData: z.literal('synthetic').optional(),
+    /** Ảnh chụp app thật, chạy dữ liệu giả. File nằm trong src/assets/screens/<thư mục>. */
+    screens: z.object({ dir: text, items: z.array(z.object({ file: text, alt: text, caption: text, phone: z.boolean().default(false) })) }).optional(),
+    features: z.array(z.object({ title: text, text })).optional(),
+    ibFeatures: z.array(z.object({ title: text, text })).optional(),
+    guide: z.array(z.object({ title: text, steps: z.array(text).min(1) })).optional(),
+    note: text.optional(),
     draft: z.boolean().default(false),
   }).superRefine((product, context) => {
     if (product.appUrl && product.status !== 'internal' && product.status !== 'live') {
