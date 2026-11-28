@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string; intro: string; back?: { href: string; label: string }; badge?: string }
+const { title, intro, back, badge } = Astro.props;
+---
+<div class="page-intro">
+  {back && <a class="back-link" href={back.href}><Icon name="arrow" size={18} />{back.label}</a>}
+  {badge && <span class="pill">{badge}</span>}
+  <h1>{title}</h1>
+  <p class="lead">{intro}</p>
+</div>

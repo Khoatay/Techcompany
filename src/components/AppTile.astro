@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { illustration } from '../data/catalog';
+import { vi as t } from '../i18n/vi';
+
+interface Props {
+  app: CollectionEntry<'products'> | CollectionEntry<'demos'>;
+  heading: 'h2' | 'h3' | 'h4';
+  priority?: boolean;
+}
+
+const { app, heading: Heading, priority = false } = Astro.props;
+const { id, data } = app;
+const product = app.collection === 'products';
+const status = product ? t.statuses[app.data.status] : t.demoStatus;
+const detailUrl = product ? `/san-pham/${id}/` : `/lab/demo/${id}/`;
+const appUrl = product ? app.data.appUrl : '';
+const primaryLabel = appUrl ? t.viewProduct : data.demoUrl ? t.openDemo : product ? t.viewApp : t.viewDemo;
+const { websiteUrl } = data;
+const sizes = product
+  ? '(min-width: 77rem) 17.5rem, (min-width: 69rem) 25vw, (min-width: 52rem) 33vw, (min-width: 34rem) 48vw, (min-width: 24rem) 20rem, 89vw'
+  : '(min-width: 77rem) 17.5rem, (min-width: 52rem) 25vw, (min-width: 34rem) 48vw, (min-width: 24rem) 20rem, 90vw';
+---
+<article class="app-tile" data-app-tile data-reveal>
+  <div class="app-visual">
+    <Image
+      src={illustration(data.image.file)}
+      alt={t.productPhotoAlt[data.image.file] ?? data.image.alt}
+      widths={[320, 480, 640]}
+      {sizes}
+      format="webp"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+    />
+    <span>{t.imageTypes[data.image.type]}</span>
+  </div>
+  <div class="app-info">
+    <span class="app-status">{status}</span>
+    <Heading class="app-title">{appUrl ? <a href={detailUrl}>{data.name}</a> : data.name}</Heading>
+    <p>{data.summary}</p>
+  </div>
+  <div class="app-actions">
+    <a
+      class="app-action app-primary"
+      href={appUrl ? detailUrl : data.demoUrl || detailUrl}
+      aria-label={`${primaryLabel} — ${data.name}`}
+    >{primaryLabel}</a>
+    {websiteUrl ? (
+      <a class="app-action" href={websiteUrl} aria-label={`${t.website} — ${data.name}`}>{t.website}</a>
+    ) : (
+      <span class="app-action app-pending">{t.websitePending}</span>
+    )}
+  </div>
+</article>

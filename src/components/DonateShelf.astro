@@ -1,0 +1,204 @@
+---
+import { Image } from 'astro:assets';
+import { vi as t } from '../i18n/vi';
+
+interface Props { preview?: boolean }
+const { preview = false } = Astro.props;
+const { donate } = t;
+const momoNumber = '0356571111';
+const illustrations = import.meta.glob<ImageMetadata>('../assets/donate/*.webp', { eager: true, import: 'default' });
+const money = new Intl.NumberFormat(t.lang, { style: 'currency', currency: 'VND' });
+---
+{!preview && (
+  <div class="donate-notice">
+    <p><strong>{donate.number}</strong> <b class="momo-number">{momoNumber}</b></p>
+    <p>{donate.terms}</p>
+  </div>
+)}
+<section aria-label={donate.levelsTitle}>
+  <ul class="donate-grid">
+    {donate.levels.map(({ id, name, amount, note }) => {
+      const illustration = illustrations[`../assets/donate/${id}.webp`];
+      const price = amount === null ? donate.customAmount : money.format(amount);
+      const tile = (
+        <>
+          <span class="donate-visual">
+            <Image src={illustration} alt="" widths={[160, 320, 640]} sizes="(min-width: 68rem) 156px, (min-width: 56rem) 18vw, (min-width: 44rem) 23vw, (min-width: 29rem) 29vw, 44vw" format="webp" loading="lazy" />
+          </span>
+          <strong class="donate-name">{name}</strong>
+          <span class="donate-meta">
+            <span class="donate-price">{price}</span>
+            <svg class="donate-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {preview ? <path d="M6 18 18 6M6 6h12v12" /> : <path d="m6 9 6 6 6-6" />}
+            </svg>
+          </span>
+        </>
+      );
+      return (
+        <li>
+          {preview ? (
+            <a class="donate-tile" href={`/nuoi-vit/#${id}`}>{tile}</a>
+          ) : (
+            <details id={id} name="donate-level" data-donate-level>
+              <summary class="donate-tile">{tile}</summary>
+              <div class="donate-details">
+                <div class="donate-qr">
+                  <img src={`/momo/${id}.png`} alt={`${donate.qrAlt}, ${price}`} width="640" height="640" loading="lazy" />
+                  <p>{amount === null ? donate.qrFree : donate.noteQr}</p>
+                  <a class="button button-small" href={`/momo/${id}.png`} download={`goldenducklab-${id}.png`}>{donate.saveQr}</a>
+                </div>
+                <div>
+                <dl>
+                  <dt>{donate.receiver}</dt><dd>{donate.receiverName}</dd>
+                  <dt>{donate.number}</dt><dd class="momo-number">{momoNumber}</dd>
+                  <dt>{donate.amount}</dt><dd>{price}</dd>
+                  <dt>{donate.note}</dt><dd>{note}</dd>
+                </dl>
+                <div class="donate-actions" hidden>
+                  <button type="button" class="button button-small button-secondary" data-copy={momoNumber} data-success={donate.numberCopied}>{donate.copyNumber}</button>
+                  <button type="button" class="button button-small button-secondary" data-copy={note} data-success={donate.noteCopied}>{donate.copyNote}</button>
+                </div>
+                <p class="donate-feedback" role="status" data-unavailable={donate.copyUnavailable}></p>
+                </div>
+              </div>
+            </details>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<script>
+  const openLinkedLevel = () => {
+    const level = document.getElementById(location.hash.slice(1));
+    if (level instanceof HTMLDetailsElement && level.hasAttribute('data-donate-level')) level.open = true;
+  };
+  openLinkedLevel();
+  addEventListener('hashchange', openLinkedLevel);
+
+  for (const level of document.querySelectorAll<HTMLDetailsElement>('[data-donate-level]')) {
+    const actions = level.querySelector<HTMLElement>('.donate-actions');
+    const feedback = level.querySelector<HTMLElement>('.donate-feedback');
+    if (!actions || !feedback || !navigator.clipboard) continue;
+    actions.hidden = false;
+    actions.addEventListener('click', async (event) => {
+      const button = event.target;
+      if (!(button instanceof HTMLButtonElement) || !button.dataset.copy) return;
+      feedback.textContent = '';
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        feedback.textContent = button.dataset.success ?? '';
+      } catch {
+        feedback.textContent = feedback.dataset.unavailable ?? '';
+      }
+    });
+  }
+</script>
+
+<style>
+  .donate-notice {
+    margin-bottom: 1.5rem;
+    padding: 1rem clamp(1rem, 4vw, 1.6rem);
+    border: 1px solid #d9be7b;
+    border-radius: var(--radius);
+    background: var(--gold-pale);
+  }
+  .donate-notice p + p { margin-top: .25rem; }
+  .donate-notice strong { color: var(--gold-ink); margin-inline-end: .5rem; }
+  .momo-number { color: var(--ink); font-variant-numeric: tabular-nums; user-select: all; }
+  .donate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    grid-auto-flow: dense;
+    gap: clamp(.55rem, 1.2vw, .85rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .donate-grid > li { min-width: 0; }
+  .donate-tile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .35rem;
+    width: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    padding: .35rem;
+    border: 1px solid #d7bc85;
+    border-radius: .85rem;
+    color: var(--ink);
+    background: linear-gradient(145deg, #fffefadd, #fff4d6da);
+    box-shadow: inset 0 1px 0 #fff, 0 .28rem .8rem #4d301419;
+    cursor: pointer;
+    text-decoration: none;
+    list-style: none;
+  }
+  .donate-tile::-webkit-details-marker { display: none; }
+  .donate-visual { aspect-ratio: 1; overflow: hidden; border-radius: .55rem; background: #eed8a5; }
+  .donate-visual img { width: 100%; height: 100%; object-fit: cover; }
+  .donate-name, .donate-meta { margin-inline: .2rem; overflow-wrap: anywhere; line-height: 1.35; }
+  .donate-name { font-size: .84rem; min-height: 2lh; }
+  .donate-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem;
+    margin-bottom: .15rem;
+    color: var(--gold-ink);
+    font-size: .78rem;
+    font-weight: 800;
+  }
+  .donate-price { min-width: 0; }
+  .donate-arrow { flex: none; }
+  details[open] .donate-tile, .donate-tile:hover, details:target .donate-tile { border-color: var(--gold-ink); }
+  details[open] .donate-arrow { transform: rotate(180deg); }
+  .donate-details {
+    padding: .8rem;
+    margin-top: .55rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    overflow-wrap: anywhere;
+    font-size: .86rem;
+  }
+  .donate-details dl { margin: 0; }
+  .donate-details dt { color: var(--muted); margin-bottom: .15rem; }
+  .donate-details dd { font-weight: 800; margin: 0 0 .65rem; }
+  .donate-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .55rem; margin-block: .75rem; }
+  .donate-actions button { min-width: 44px; cursor: pointer; padding-inline: .4rem; overflow-wrap: anywhere; }
+  .donate-feedback:empty { margin: 0; }
+  .donate-feedback { font-weight: 800; margin-bottom: .45rem; }
+  .donate-qr { display: grid; gap: .6rem; justify-items: center; text-align: center; }
+  .donate-qr img { width: min(100%, 17rem); height: auto; padding: .35rem; background: #fff; border: 1px solid var(--line); border-radius: .75rem; }
+  .donate-details { display: grid; gap: 1.2rem; }
+  @media (min-width: 44rem) { .donate-details { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); align-items: center; } }
+  .donate-details > div { min-width: 0; }
+  @media all {
+    .donate-grid > li:has(details[open]) { grid-column: 1 / -1; }
+    details[open] .donate-tile {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      align-items: center;
+    }
+    details[open] .donate-visual { grid-row: span 2; }
+    details[open] .donate-name { min-height: 0; align-self: end; }
+    details[open] .donate-meta { align-self: start; }
+  }
+  @media (min-width: 29rem) {
+    .donate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 44rem) {
+    .donate-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 56rem) {
+    .donate-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  @media (min-width: 68rem) {
+    .donate-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .donate-tile { transition: box-shadow .18s ease, border-color .18s ease; }
+    .donate-tile:hover { box-shadow: inset 0 1px 0 #fff, 0 .5rem 1.2rem #4d30142c; }
+  }
+</style>

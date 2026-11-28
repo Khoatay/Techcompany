@@ -1,0 +1,61 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Illustration from '../../components/Illustration.astro';
+import Icon from '../../components/Icon.astro';
+import SiteForm from '../../components/SiteForm.astro';
+import { Image } from 'astro:assets';
+import { publishedProducts, screen } from '../../data/catalog';
+import { vi as t } from '../../i18n/vi';
+export async function getStaticPaths() {
+  return (await publishedProducts()).map(({ id, data }) => ({ params: { slug: id }, props: { id, data } }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { id, data } = Astro.props;
+const caseStudy = [data.problem, data.solution, data.result];
+---
+<Base title={data.name} description={data.summary}>
+  <div class="container page">
+    <PageIntro title={data.name} intro={data.summary} badge={t.statuses[data.status]} back={{ href: '/san-pham/', label: t.products.title }} />
+    <div class={data.status === 'updating' ? 'narrow' : 'detail-grid'}>
+      <Illustration image={data.image} narrow={data.status === 'updating'} />
+      {data.status !== 'updating' && <div class="case-study">
+        {t.products.sections.map((heading, index) => <section><h2>{heading}</h2><p>{caseStudy[index] ?? t.updating}</p></section>)}
+        {data.appUrl && <a href={data.appUrl} class="button" target="_blank" rel="noopener noreferrer">{data.status === 'internal' ? t.login : t.openApp}</a>}
+        {data.status === 'internal' && <a href="#nhan-tin" class:list={['button', data.appUrl && 'button-secondary']}>{t.notify}<Icon name="diagonal" size={18} /></a>}
+        {data.demoUrl && <a href={data.demoUrl} class="button">{t.sampleDemo}</a>}
+        {data.websiteUrl && <a href={data.websiteUrl} class="button button-secondary">{t.website}</a>}
+      </div>}
+    </div>
+    {data.features && <section class="product-block">
+      <h2>Dành cho trader</h2>
+      <ul class="feature-grid">{data.features.map((f) => <li><h3>{f.title}</h3><p>{f.text}</p></li>)}</ul>
+    </section>}
+    {data.ibFeatures && <section class="product-block">
+      <h2>Dành cho IB (affiliate)</h2>
+      <p class="muted-note">Nếu bạn giới thiệu khách mở tài khoản sàn hoặc mua quỹ, app là công cụ chăm sóc cộng đồng mang thương hiệu của bạn.</p>
+      <ul class="feature-grid">{data.ibFeatures.map((f) => <li><h3>{f.title}</h3><p>{f.text}</p></li>)}</ul>
+    </section>}
+    {data.screens && <section class="product-block">
+      <h2>Hình ảnh thực tế</h2>
+      <p class="muted-note">Ảnh chụp app thật, chạy dữ liệu mẫu (không phải tài khoản thật).</p>
+      <div class="screen-grid">{data.screens.items.map((it) => { const img = screen(data.screens!.dir, it.file); return (
+        <figure class:list={['screen', it.phone && 'screen-phone']}>
+          <a href={img.src} aria-label={`${t.enlarge} — ${it.alt}`}><Image src={img} alt={it.alt} widths={it.phone ? [390, 780] : [640, 960, 1440]} sizes={it.phone ? '(min-width: 48rem) 18rem, 70vw' : '(min-width: 77rem) 36rem, (min-width: 48rem) 45vw, 100vw'} format="webp" loading="lazy" /></a>
+          <figcaption>{it.caption}</figcaption>
+        </figure>) })}</div>
+    </section>}
+    {data.guide && <section class="product-block">
+      <h2>Hướng dẫn bắt đầu</h2>
+      <div class="guide-steps">{data.guide.map((g) => <section><h3>{g.title}</h3><ol>{g.steps.map((st) => <li>{st}</li>)}</ol></section>)}</div>
+      {data.appUrl && <a href={data.appUrl} class="button" target="_blank" rel="noopener noreferrer">{t.openApp}</a>}
+    </section>}
+    {data.note && <p class="product-note">{data.note}</p>}
+    {data.status === 'internal' && <section id="nhan-tin" class="form-section">
+      <h2>{t.notify}</h2>
+      <p>{t.forms.notifyIntro}</p>
+      <SiteForm kind="notify" title={t.notify} subject={data.name} />
+    </section>}
+  </div>
+</Base>

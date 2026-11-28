@@ -1,0 +1,119 @@
+---
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/800.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { vi as t } from '../i18n/vi';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noIndex?: boolean;
+}
+const { title, description = t.description, noIndex = false } = Astro.props;
+const fullTitle = title ? `${title} · ${t.brand}` : t.brand;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const footerLinks = [{ href: '/lien-he/', label: t.contact }, { href: '/quyen-rieng-tu/', label: t.privacy }];
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf8f1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={new URL('/share.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.brand} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {noIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
+    <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>
+          <img src="/brand/logo.svg" alt={t.brand} width="174" height="41" />
+        </a>
+        <nav class="desktop-nav" aria-label={t.navigation}>
+          {t.nav.map(({ href, label }, index) => (
+            <a href={href} class:list={[index === t.nav.length - 1 && 'button button-small']}
+              data-active={Astro.url.pathname.startsWith(href) || undefined}
+              aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}{index === t.nav.length - 1 && <Icon name="diagonal" size={17} />}</a>
+          ))}
+        </nav>
+        <details class="mobile-menu">
+          <summary><span>{t.menu}</span><Icon name="menu" size={20} /></summary>
+          <nav aria-label={t.navigation}>
+            {t.nav.map(({ href, label }) => (
+              <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}<Icon name="diagonal" size={16} /></a>
+            ))}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <a class="brand" href="/"><img src="/brand/logo.svg" alt={t.brand} width="162" height="38" /></a>
+        <nav aria-label={t.footerNavigation}>
+          {footerLinks.map(({ href, label }) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+        </nav>
+        <small>© {new Date().getFullYear()} {t.brand}</small>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      let delay = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (entry.target instanceof HTMLElement) entry.target.style.setProperty('--reveal-delay', `${delay}ms`);
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+        delay = Math.min(delay + 45, 135);
+      }
+    }, { threshold: 0.14 });
+    document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+  }
+
+  const canTilt = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
+  for (const tile of document.querySelectorAll<HTMLElement>('[data-app-tile]')) {
+    tile.addEventListener('pointermove', (event) => {
+      if (!canTilt.matches || event.pointerType !== 'mouse') return;
+      const bounds = tile.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      tile.style.setProperty('--tilt-x', `${-y * 7}deg`);
+      tile.style.setProperty('--tilt-y', `${x * 7}deg`);
+    });
+    tile.addEventListener('pointerleave', () => {
+      tile.style.removeProperty('--tilt-x');
+      tile.style.removeProperty('--tilt-y');
+    });
+  }
+</script>

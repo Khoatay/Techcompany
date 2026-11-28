@@ -1,0 +1,26 @@
+[Unit]
+Description=Golden Duck Lab - Ke Vit nghe form receiver
+After=network-online.target
+
+[Service]
+Type=simple
+User=kevit
+Group=kevit
+WorkingDirectory=/opt/ke-vit-nghe
+ExecStart=/usr/bin/node /opt/ke-vit-nghe/ke-vit-nghe.mjs
+EnvironmentFile=/etc/ke-vit-nghe/env
+Environment=PORT=8790
+Environment=DATA_DIR=/var/lib/ke-vit-nghe
+Environment=ALLOWED_ORIGIN=https://goldenducklab.tech
+Environment=RETENTION_DAYS=90
+StateDirectory=ke-vit-nghe
+StateDirectoryMode=0700
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/ke-vit-nghe
+
+[Install]
+WantedBy=multi-user.target

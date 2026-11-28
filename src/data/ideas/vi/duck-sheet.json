@@ -1,0 +1,9 @@
+{
+  "order": 1,
+  "name": "Duck Sheet",
+  "summary": "Gộp nhiều file Excel, lọc dòng trùng, so hai danh sách. Chạy ngay trên trình duyệt, file không rời máy bạn.",
+  "problem": "Mỗi tuần phải gộp tay vài file Excel, dò từng dòng trùng hoặc thiếu.",
+  "audience": "Văn phòng, kế toán, công ty du lịch nhỏ",
+  "stage": "survey",
+  "icon": "chart"
+}

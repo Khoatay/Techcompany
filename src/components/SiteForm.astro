@@ -1,0 +1,169 @@
+---
+import { formEndpoints, formFields, siteContact, type FormKind } from '../forms/config';
+import { vi as t } from '../i18n/vi';
+import { catalog } from '../data/catalog';
+interface Props {
+  kind: FormKind;
+  title: string;
+  subject?: string;
+}
+const { kind, title, subject = '' } = Astro.props;
+const f = t.forms;
+const labels: Record<string, string> = f.labels;
+const options: Record<string, readonly string[]> = f.options;
+const { zalo } = siteContact.channels;
+const endpoint = formEndpoints[kind];
+const p = t.problem;
+const ideaNames = endpoint ? Object.fromEntries((await catalog('ideas')).map(({ id, data }) => [id, data.name])) : {};
+---
+<form class="site-form" data-site-form data-endpoint={endpoint} data-ideas={endpoint ? JSON.stringify(ideaNames) : undefined} data-title={subject ? `${title}: ${subject}` : title} hidden>
+  <p class="form-note">{endpoint ? p.retention : f.sensitive} <a href="/quyen-rieng-tu/">{f.privacy}</a></p>
+  {endpoint && <p class="form-note form-idea" data-idea-note hidden>{p.forIdea} <strong data-idea-name></strong><input type="hidden" name="idea" value="" /></p>}
+  {endpoint && <div class="field" hidden aria-hidden="true"><label for={`${kind}-website`}>Website</label><input id={`${kind}-website`} name="website" tabindex="-1" autocomplete="off" /></div>}
+  {formFields[kind].map(({ name, type, required }) => {
+    const id = `${kind}-${name}`;
+    return (
+      <div class="field">
+        <label for={id}>{labels[name]}{!required && <span class="optional"> {f.optional}</span>}</label>
+        {type === 'textarea' && <textarea id={id} name={name} rows="4" maxlength="1500" required={required}></textarea>}
+        {type === 'select' && (
+          <select id={id} name={name} required={required}>
+            <option value="">{f.choose}</option>
+            {(options[name] ?? []).map((label) => <option value={label}>{label}</option>)}
+          </select>
+        )}
+        {(type === 'text' || type === 'email') && <input id={id} name={name} type={type} maxlength="200" required={required} />}
+        {type === 'checkbox' && <input id={id} name={name} type="checkbox" value="yes" />}
+      </div>
+    );
+  })}
+  <button type="submit" class="button">{endpoint ? f.send : f.submit}</button>
+  {endpoint && (
+    <div class="form-result" data-sent tabindex="-1" hidden>
+      <p class="pending-title">{p.sent}</p>
+      <p>{p.sentNote}</p>
+    </div>
+  )}
+  {endpoint && <p class="form-note" data-invalid role="alert" tabindex="-1" hidden>{p.invalid}</p>}
+  <div class="form-result" data-result tabindex="-1" hidden>
+    <p class="pending-title" data-result-title></p>
+    <p>{f.howTo}</p>
+    <textarea data-message rows="7" readonly aria-label={f.messageLabel}></textarea>
+    <a class="button" href={zalo} target="_blank" rel="noopener noreferrer">{f.openZalo}</a>
+  </div>
+</form>
+<noscript><p class="form-pending"><a class="text-link" href={zalo}>{f.openZalo}</a></p></noscript>
+<template data-form-copy data-copied={f.copied} data-manual={f.manual} data-fallback={p.fallback}></template>
+
+<script>
+  type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+  const copy = document.querySelector<HTMLElement>('[data-form-copy]');
+
+  // auto=false: fallback for server forms. Leave the email out and let the person copy by hand.
+  function showZalo(form: HTMLFormElement, note = '', auto = true) {
+    const lines = [`[Golden Duck Lab] ${form.dataset.title}`];
+    const idea = form.querySelector<HTMLElement>('[data-idea-note]:not([hidden])');
+    if (idea) lines.push(`- ${idea.textContent?.trim()}`);
+    form.querySelectorAll<HTMLElement>('.field:not([hidden])').forEach((field) => {
+      const control = field.querySelector<Control>('input, textarea, select');
+      const label = field.querySelector('label')?.firstChild?.textContent?.trim();
+      if (!control || control.disabled || (!auto && control.name === 'email')) return;
+      if (control instanceof HTMLInputElement && control.type === 'checkbox') {
+        if (control.checked) lines.push(`- ${label}`);
+        return;
+      }
+      if (!control.value.trim()) return;
+      const value = control instanceof HTMLSelectElement ? control.selectedOptions[0].text : control.value.trim();
+      lines.push(`- ${label}: ${value}`);
+    });
+    const result = form.querySelector<HTMLElement>('[data-result]')!;
+    const box = form.querySelector<HTMLTextAreaElement>('[data-message]')!;
+    const heading = form.querySelector<HTMLElement>('[data-result-title]')!;
+    box.value = lines.join('\n');
+    result.hidden = false;
+    const manual = () => { heading.textContent = `${note} ${copy?.dataset.manual ?? ''}`.trim(); box.select(); };
+    heading.textContent = note;
+    result.focus();
+    if (!auto || !navigator.clipboard?.writeText) return manual();
+    navigator.clipboard.writeText(box.value).then(
+      () => { heading.textContent = `${note} ${copy?.dataset.copied ?? ''}`.trim(); },
+      manual,
+    );
+  }
+
+  document.querySelectorAll<HTMLFormElement>('[data-site-form]').forEach((form) => {
+    form.hidden = false;
+    const trial = form.querySelector<HTMLInputElement>('input[name="trial"]');
+    const email = form.querySelector<HTMLInputElement>('input[name="email"]');
+    const ideas: Record<string, string> = JSON.parse(form.dataset.ideas || '{}');
+    const ideaId = new URLSearchParams(location.search).get('y') ?? '';
+    const ideaInput = form.querySelector<HTMLInputElement>('input[name="idea"]');
+    const ideaNote = form.querySelector<HTMLElement>('[data-idea-note]');
+    const applyIdea = () => {
+      if (!ideaInput || !ideaNote || !Object.hasOwn(ideas, ideaId)) return;
+      ideaInput.value = ideaId;
+      ideaNote.querySelector('[data-idea-name]')!.textContent = ideas[ideaId];
+      ideaNote.hidden = false;
+    };
+    applyIdea();
+    const syncEmail = () => {
+      if (!trial || !email) return;
+      email.disabled = !trial.checked;
+      email.required = trial.checked;
+      if (!trial.checked) email.value = '';
+    };
+    syncEmail();
+    trial?.addEventListener('change', syncEmail);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) return showZalo(form);
+
+      const invalid = form.querySelector<HTMLElement>('[data-invalid]');
+      const sent = form.querySelector<HTMLElement>('[data-sent]');
+      const body: Record<string, string> = {};
+      new FormData(form).forEach((value, key) => { body[key] = String(value); });
+      if (invalid) invalid.hidden = true;
+      const result = form.querySelector<HTMLElement>('[data-result]');
+      if (result) result.hidden = true;
+      if (sent) sent.hidden = true;
+      // Lock inputs while sending so nothing typed now is lost by the reset.
+      const locked = [...form.querySelectorAll<Control | HTMLButtonElement>('input, textarea, select, button')].filter((c) => !c.disabled);
+      locked.forEach((c) => { c.disabled = true; });
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.ok === true) {
+          form.reset();
+          syncEmail();
+          applyIdea();
+          if (sent) { sent.hidden = false; sent.focus(); }
+          return;
+        }
+        if (res.status === 400 && invalid) {
+          locked.forEach((c) => { c.disabled = false; });
+          syncEmail();
+          invalid.hidden = false;
+          const field = typeof data?.field === 'string' ? form.querySelector<Control>(`[name="${CSS.escape(data.field)}"]`) : null;
+          (field && !field.disabled ? field : invalid).focus();
+          return;
+        }
+        locked.forEach((c) => { c.disabled = false; });
+        syncEmail();
+        showZalo(form, copy?.dataset.fallback, false);
+      } catch {
+        locked.forEach((c) => { c.disabled = false; });
+        syncEmail();
+        showZalo(form, copy?.dataset.fallback, false);
+      } finally {
+        locked.forEach((c) => { c.disabled = false; });
+        syncEmail();
+      }
+    });
+  });
+</script>

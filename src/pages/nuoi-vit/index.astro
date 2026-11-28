@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import DonateShelf from '../../components/DonateShelf.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { vi as t } from '../../i18n/vi';
+
+const { donate } = t;
+---
+<Base title={donate.title} description={donate.intro}>
+  <div class="container page">
+    <PageIntro title={donate.title} intro={donate.intro} />
+    <DonateShelf />
+  </div>
+</Base>

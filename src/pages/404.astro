@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Icon from '../components/Icon.astro';
+import { vi as t } from '../i18n/vi';
+---
+<Base title={t.notFound.title} description={t.notFound.intro} noIndex>
+  <div class="container page error-page">
+    <div>
+      <p class="eyebrow"><span></span>404</p>
+      <PageIntro title={t.notFound.title} intro={t.notFound.intro} />
+      <a class="button" href="/">{t.notFound.action}<Icon name="arrow" size={18} /></a>
+    </div>
+    <HeroArt />
+  </div>
+</Base>
