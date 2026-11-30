@@ -10,8 +10,8 @@
     "type": "illustration"
   },
   "problem": "Mình trade forex trên MT5 và thi quỹ. Mỗi ngày phải tự bấm máy tính để ra lot, ghi nhật ký bằng Excel, tự canh lỗ ngày, lỗ tổng, luật nhất quán của quỹ, và đọc chart theo quy tắc riêng trên nhiều cặp. Chỉ một lần quên luật là mất tài khoản quỹ.",
-  "solution": "Golden Duck Trade nối với MT5 qua một chương trình nhỏ (bridge) chạy trên máy bạn. Bridge chỉ ĐỌC lịch sử và giá, không đặt lệnh hộ. App tự lập nhật ký, chấm điểm kỷ luật, cảnh báo khi sắp chạm luật quỹ và cho AI phân tích từng cặp theo bộ quy tắc bạn tự dạy, kèm kịch bản lệnh và % xác suất. Luật quỹ có sẵn cho FTMO, The5ers, FundedNext và TenTrade. Quỹ khác bạn tự nhập luật trong vài phút, hoặc gửi yêu cầu để tụi mình thêm vào danh sách có sẵn.",
-  "result": "Mình dùng hằng ngày cho tài khoản thật và tài khoản quỹ. Mở app là dùng thử ngay 7 ngày, không cần đăng ký. Sau 7 ngày, dùng tiếp miễn phí bằng cách mở tài khoản sàn qua link IB của Golden Duck (hoàn 100% hoa hồng), hoặc trả phí. Muốn dùng AI nhiều hơn lượt có sẵn, bạn gắn khoá API riêng (Claude, ChatGPT, Gemini, DeepSeek…).",
+  "solution": "Golden Duck Trade nối với MT5 qua một chương trình nhỏ (bridge) chạy trên máy bạn. Bridge chỉ ĐỌC lịch sử và giá, không đặt lệnh hộ. App tự lập nhật ký, chấm điểm kỷ luật, cảnh báo khi sắp chạm luật quỹ và cho AI phân tích từng cặp theo bộ quy tắc bạn tự dạy, kèm kịch bản lệnh và % xác suất. Luật quỹ có sẵn cho FTMO, The5ers và TenTrade. Quỹ khác bạn tự nhập luật trong vài phút, hoặc gửi yêu cầu để tụi mình thêm vào danh sách có sẵn.",
+  "result": "Mình dùng hằng ngày cho tài khoản thật và tài khoản quỹ. Mở app là dùng thử ngay 7 ngày, không cần đăng ký. Sau 7 ngày, dùng tiếp miễn phí bằng cách mở tài khoản sàn qua link IB của Golden Duck (hoàn 100% hoa hồng IB về cho bạn), hoặc trả phí. Muốn dùng AI nhiều hơn lượt có sẵn, bạn gắn khoá API riêng (Claude, ChatGPT, Gemini, DeepSeek…).",
   "features": [
     {
       "title": "Tính lot an toàn",
@@ -27,7 +27,7 @@
     },
     {
       "title": "Quản lý quỹ (prop firm)",
-      "text": "Có sẵn luật FTMO, The5ers, FundedNext, TenTrade theo từng gói; quỹ khác tự thêm luật: lỗ ngày, lỗ tổng, nhất quán, số lệnh mở cùng lúc, tin mạnh, giữ lệnh cuối tuần, ngày rút lợi nhuận. Cần quỹ mới có sẵn? Gửi yêu cầu cho tụi mình."
+      "text": "Có sẵn luật FTMO, The5ers, TenTrade theo từng gói; quỹ khác tự thêm luật: lỗ ngày, lỗ tổng, nhất quán, số lệnh mở cùng lúc, tin mạnh, giữ lệnh cuối tuần, ngày rút lợi nhuận. Cần quỹ mới có sẵn? Gửi yêu cầu cho tụi mình."
     },
     {
       "title": "AI phân tích theo quy tắc của bạn",
@@ -58,7 +58,7 @@
     {
       "title": "3. Cài luật quỹ",
       "steps": [
-        "Vào Quỹ, chọn gói có sẵn (FTMO, The5ers, FundedNext, TenTrade) hoặc tự nhập luật cho quỹ khác.",
+        "Vào Quỹ, chọn gói có sẵn (FTMO, The5ers, TenTrade) hoặc tự nhập luật cho quỹ khác.",
         "App cảnh báo khi sắp chạm lỗ ngày, lỗ tổng, luật nhất quán hay sắp có tin mạnh."
       ]
     },
@@ -80,7 +80,7 @@
     {
       "title": "6. Sau 7 ngày dùng thử",
       "steps": [
-        "Cách 1, miễn phí: mở tài khoản sàn qua link IB của Golden Duck (hoàn 100% hoa hồng cho bạn), rồi gửi số tài khoản MT5 trong app để được mở khoá.",
+        "Cách 1, miễn phí: mở tài khoản sàn qua link IB của Golden Duck (hoàn 100% hoa hồng IB về cho bạn), rồi gửi số tài khoản MT5 trong app để được mở khoá.",
         "Cách 2: trả phí theo tháng.",
         "Dữ liệu trong thời gian dùng thử vẫn được giữ nguyên."
       ]
